@@ -1,202 +1,470 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101326">
+<meta name="description" content="Tontine Express : organisez vos tontines, suivez les cotisations et les tours de bénéficiaires.">
 <title>Tontine Express</title>
 <style>
-:root{
- --bg:#071d23;--card:rgba(16, 45, 53, 0.75);--card2:rgba(23, 59, 68, 0.6);--tx:#eaf8fa;--mut:#a4c2c8;
- --acc:#23c4d5;--acc2:#25d6b2;--ok:#35d6a1;--bd:rgba(40, 80, 90, 0.6);
- --grad:linear-gradient(125deg,#00a9c2 0%,#16c9ad 100%);
- --shadow:0 16px 40px rgba(0,0,0,0.25), inset 0 1px 1px rgba(255,255,255,0.15);
- box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
-}
-:root[data-theme="light"]{--bg:#f4fbfc;--card:rgba(255, 255, 255, 0.8);--card2:rgba(232, 248, 250, 0.7);--tx:#12343b;--mut:#668087;--acc:#00a9c2;--acc2:#16c9ad;--ok:#10a878;--bd:rgba(217, 237, 240, 0.8);--shadow:0 16px 40px rgba(0,111,130,.1), inset 0 1px 1px rgba(255,255,255,0.8)}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 50% -20%, #0d3844 0%, var(--bg) 70%);color:var(--tx);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:120px}
-main{max-width:100%;margin:0 auto;padding:18px 16px 30px}
-h1{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.2;letter-spacing:-.04em;margin:0 0 5px;font-weight:850}
-h2{font-size:1.08rem;letter-spacing:-.02em;margin:22px 0 10px}
-p{margin:0 0 8px}.mut{color:var(--mut);font-size:.88rem}
-#app{animation:appear .35s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:5px 2px}
-.brand{display:flex;align-items:center;gap:12px;font-size:1.25rem;font-weight:900;letter-spacing:-.05em;color:var(--tx)}
-
-/* Logo Liquid Glass */
-.brandmark{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(0,169,194,0.3), inset 0 2px 3px rgba(255,255,255,0.5);backdrop-filter:blur(8px)}
-.brandmark::before{content:"";position:absolute;inset:2px;border-radius:12px;background:linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0.1) 100%);pointer-events:none}
-.brandmark-inner{position:relative;width:20px;height:20px;border:2.5px solid #fff;border-radius:50%;border-top-color:transparent;transform:rotate(45deg);box-shadow:0 0 8px rgba(255,255,255,0.6)}
-.brandmark-inner::after{content:"";position:absolute;right:-4px;bottom:-4px;width:8px;height:8px;background:#fff;border-radius:50%;box-shadow:0 0 6px #fff}
-
-.brand small{display:block;color:var(--mut);font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-top:-3px}
-.theme-btn{background:var(--card2);color:var(--acc);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;cursor:pointer;border:1px solid var(--bd);backdrop-filter:blur(16px);transition:transform .16s}
-.theme-btn:active{transform:scale(.92)}
-
-.card{background:var(--card);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--bd);border-radius:24px;padding:18px;margin-bottom:13px;box-shadow:var(--shadow)}
-.hero{background:var(--grad);color:#fff;border:0;position:relative;overflow:hidden;box-shadow:0 16px 32px rgba(0,169,194,0.25), inset 0 1px 2px rgba(255,255,255,0.4)}
-.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff38;border-radius:50%;right:-75px;top:-90px;box-shadow:0 0 0 22px #ffffff0d,0 0 0 48px #ffffff0a}
-.hero .mut{color:#e7ffffd9}.hero p,.hero .bar{position:relative;z-index:1}
-.big{font-size:clamp(1.7rem,7vw,2.35rem);font-weight:850;letter-spacing:-.055em;line-height:1.15;margin:4px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.grid .card{margin:0}
-.stat{position:relative;overflow:hidden;min-height:94px}
-.stat:after{content:"";position:absolute;width:54px;height:54px;border-radius:50%;right:-18px;bottom:-22px;background:var(--card2)}
-.stat b{display:block;font-size:1.15rem;letter-spacing:-.03em;margin-top:5px;position:relative;z-index:1}
-.bar{height:9px;border-radius:99px;background:rgba(255,255,255,0.3);overflow:hidden;margin-top:13px;backdrop-filter:blur(4px)}
-.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s ease;box-shadow:0 0 10px rgba(255,255,255,0.8)}
-.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd)}
-.row:last-child{border:0}.row .n{flex:1;min-width:0;overflow-wrap:anywhere}
-.badge{width:34px;height:34px;border-radius:12px;background:var(--card2);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none;border:1px solid var(--bd)}
-.cur{background:var(--grad);color:#fff;border:0}
-button,input{font:inherit;border-radius:14px}
-button{border:1px solid var(--bd);padding:10px 14px;background:var(--card2);color:var(--tx);cursor:pointer;min-height:44px;transition:transform .16s,filter .16s,box-shadow .16s;backdrop-filter:blur(12px)}
-button:active{transform:scale(.98)}
-button:focus-visible,input:focus-visible{outline:3px solid #23c4d555;outline-offset:2px}
-button.pri{background:var(--grad);color:#fff;font-weight:800;width:100%;border:0;box-shadow:0 10px 22px rgba(0,169,194,0.25), inset 0 1px 1px rgba(255,255,255,0.4)}
-button.ok{background:rgba(220,248,237,0.8);color:#087c55;font-weight:800;border-color:rgba(16,168,120,0.3)}
-button.del{background:transparent;border-color:transparent;color:#f07187}
-button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-input{width:100%;padding:12px 13px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);min-height:46px;backdrop-filter:blur(12px)}
-label{display:block;font-size:.82rem;color:var(--mut);margin:11px 0 5px;font-weight:700}
-.f{display:flex;gap:8px}.f input{flex:1;min-width:0}.f button{width:auto}
-ol.r{padding-left:20px;margin:0}ol.r li{margin-bottom:12px;padding-left:3px}
-.note{border-left:4px solid var(--acc2);background:linear-gradient(110deg,var(--card),var(--card2))}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(26px) saturate(200%);border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
-nav div{display:flex;width:100%;max-width:100%;gap:6px;padding:0 4px}
-nav button{flex:1;background:none;border:0;font-size:.7rem;font-weight:650;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut);border-radius:14px}
-nav button span{font-size:1.25rem}
-nav button[aria-current="page"]{background:var(--card2);color:var(--acc);font-weight:850;border:1px solid var(--bd);box-shadow:0 4px 12px rgba(0,0,0,0.1)}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--card);backdrop-filter:blur(20px);color:var(--tx);border:1px solid var(--bd);padding:11px 18px;border-radius:16px;max-width:90%;display:none;z-index:9;box-shadow:0 12px 30px rgba(0,0,0,0.3);font-size:.9rem}
-@media (min-width:600px){main{padding:24px 22px 38px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:22px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:root{--bg:#0c1020;--panel:#151b30;--panel2:#1d2540;--text:#f5f7ff;--muted:#aab3ca;--line:#2a3554;--purple:#8165ff;--pink:#ed5ca8;--green:#39d9a0;--red:#ff7185;--yellow:#f5c86a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#25204e 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:92px;min-height:100vh}
+main{max-width:680px;margin:auto;padding:22px 16px 32px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px #8165ff44;flex:none}.brand strong{font-size:18px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px}.pill{border:1px solid #3c4566;color:#c9c6ff;border-radius:30px;padding:6px 10px;font-size:11px;white-space:nowrap}
+h1{font-size:25px;line-height:1.2;margin:0 0 5px}h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:16px 0 8px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.card{background:linear-gradient(145deg,#1a2038,#13192c);border:1px solid var(--line);border-radius:20px;padding:17px;margin:0 0 13px;box-shadow:0 10px 30px #0002}.hero{background:linear-gradient(120deg,#5c48d8,#a43b91);border:0;padding:20px}.hero .eyebrow{font-size:12px;color:#eee5ff}.hero .benef{font-size:29px;font-weight:850;margin:5px 0}.hero .amount{font-size:14px;color:#f2eaff}.progress{height:8px;background:#ffffff35;border-radius:9px;overflow:hidden;margin:14px 0 7px}.progress i{display:block;height:100%;background:white;border-radius:9px}.tiny{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:19px;margin-top:3px;overflow-wrap:anywhere}.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px;gap:8px}.row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.avatar{width:34px;height:34px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-weight:700;color:#d9d2ff;flex:none}.person{flex:1;min-width:0}.person b{display:block;font-size:14px;overflow-wrap:anywhere}.person small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}.status{font-size:11px;border-radius:20px;padding:5px 9px;background:#2b3148;color:var(--muted);white-space:nowrap}.status.paid,.status.ok{background:#123d36;color:#6df0c1}.status.pending{background:#483b20;color:#f8d98a}.status.bad{background:#482335;color:#ff9bad}
+.btn{border:0;border-radius:13px;padding:11px 14px;background:var(--panel2);color:var(--text);font:inherit;font-weight:650;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(120deg,var(--purple),var(--pink));color:white;width:100%}.btn.success{background:#145340;color:#8bffd1}.btn.danger{color:#ff9bad;background:#482335}.btn.outline{background:transparent;border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.small{padding:7px 10px;min-height:34px;font-size:12px}.btn.full{width:100%}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1426;color:white;font:inherit;outline:none;min-height:44px}.field input:focus,.field select:focus{border-color:var(--purple)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.notice{border-left:3px solid var(--green);padding:10px 12px;background:#122b2b;border-radius:0 12px 12px 0;color:#c7f5e5;font-size:12px;margin-top:12px}.notice.warn{border-color:var(--yellow);background:#2e2819;color:#f9e8b7}.empty{text-align:center;color:var(--muted);padding:20px 5px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#10162aee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}.tabs-inner{width:100%;max-width:680px;display:flex;gap:4px}.tab{flex:1;border:0;background:none;color:var(--muted);padding:7px 3px;border-radius:12px;font:inherit;font-size:10px;cursor:pointer}.tab span{display:block;font-size:19px;margin-bottom:2px}.tab.active{background:#272744;color:white}.muted{color:var(--muted)}.history{font-size:13px}.toast{position:fixed;left:50%;bottom:94px;transform:translateX(-50%);background:#f4f3ff;color:#17142d;padding:10px 16px;border-radius:12px;display:none;z-index:9;box-shadow:0 8px 30px #0006;max-width:90%;font-size:13px}.auth-wrap{max-width:460px;margin:7vh auto 0}.auth-wrap .card{padding:22px}.auth-switch{display:flex;gap:8px;margin-bottom:14px}.auth-switch .btn{flex:1}.divider{height:1px;background:var(--line);margin:16px 0}.code{font-weight:850;letter-spacing:3px;font-size:22px;color:#e1d9ff}.select-group{max-width:240px;background:#0e1426;color:white;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:12px}.top-right{display:flex;align-items:center;gap:8px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:560px){main{padding-top:30px}.hero .benef{font-size:34px}.auth-wrap{margin-top:9vh}}
 </style>
 </head>
 <body>
-<main id="app" aria-live="polite"></main>
-<div id="toast" role="status"></div>
-<nav aria-label="Navigation"><div id="nav"></div></nav>
-<script>
-(function(){
-"use strict";
-var KEY="tontine-claire-v1",MAXM=12,MINM=3;
-var TABS=[["home","🏠","Accueil"],["group","👥","Groupe"],["pay","💳","Cotisations"],["rules","📜","Règles"],["me","👤","Profil"]];
-var tab="home",S=load(),adm=false,canWrite=true,mode="local",inflight=0,chain=Promise.resolve();
+<main id="app" aria-live="polite"><div class="empty">Chargement de Tontine Express…</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="tabs" id="nav-wrap" hidden><div class="tabs-inner" id="tabs"></div></nav>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.120.1';
 
-function initTheme(){
-  var th=localStorage.getItem("tontine-theme");
-  if(th){document.documentElement.setAttribute("data-theme",th);}
+'use strict';
+
+// Configuration du projet TONTINE EXPRESS (clé publishable, prévue pour le navigateur).
+const SUPABASE_URL = 'https://mqwrrbgobpjazpmqmird.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GhNqbCiJ_uG0KWphJU1Zag_wTm3169z';
+const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+
+const MIN_MEMBERS = 3;
+const MAX_MEMBERS = 12; // Limite définie dans la base de données.
+const app = document.getElementById('app');
+const tabsEl = document.getElementById('tabs');
+const navWrap = document.getElementById('nav-wrap');
+const toastEl = document.getElementById('toast');
+const money = value => `${Number(value || 0).toLocaleString('fr-FR')} FCFA`;
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const dateFR = value => value ? new Date(value).toLocaleDateString('fr-FR') : '—';
+const PAYMENT_LABELS = { cash:'Espèces', orange_money:'Orange Money', mtn_momo:'MTN MoMo', moov_money:'Moov Money', wave:'Wave', other:'Autre' };
+
+let user = null;
+let profile = null;
+let memberships = [];
+let groups = [];
+let activeGroup = null;
+let activeMembership = null;
+let members = [];
+let cycles = [];
+let activeCycle = null;
+let turns = [];
+let contributions = [];
+let page = 'home';
+let authMode = 'signin';
+let channel = null;
+let reloadTimer = null;
+let loading = false;
+let lastError = '';
+
+const tabItems = [['home','⌂','Accueil'],['group','♧','Groupe'],['payments','₣','Versements'],['rules','▤','Règles'],['profile','◎','Profil']];
+
+function toast(message) {
+  toastEl.textContent = message;
+  toastEl.style.display = 'block';
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
 }
-initTheme();
+function errorMessage(error) {
+  console.error(error);
+  const msg = error?.message || 'Une erreur est survenue.';
+  if (/Invalid login credentials/i.test(msg)) return 'Adresse e-mail ou mot de passe incorrect.';
+  if (/Email not confirmed/i.test(msg)) return 'Confirme d’abord ton adresse e-mail depuis le message reçu.';
+  if (/Invitation code not found/i.test(msg)) return 'Code d’invitation invalide ou groupe indisponible.';
+  if (/reached its member limit/i.test(msg)) return 'Ce groupe a déjà atteint sa limite de membres.';
+  if (/duplicate key/i.test(msg)) return 'Cette opération existe déjà.';
+  if (/row-level security|permission denied/i.test(msg)) return 'Action non autorisée pour ton compte. Vérifie ton rôle dans le groupe.';
+  return msg;
+}
+function busyButton(button, busy, label='Traitement…') {
+  if (!button) return;
+  if (busy) { button.dataset.oldLabel = button.innerHTML; button.disabled = true; button.innerHTML = `<span class="spinner"></span> ${label}`; }
+  else { button.disabled = false; if (button.dataset.oldLabel) button.innerHTML = button.dataset.oldLabel; delete button.dataset.oldLabel; }
+}
+function header(title, description) { return `<h1>${title}</h1><p class="sub">${description}</p>`; }
+function navRender() {
+  navWrap.hidden = !user;
+  tabsEl.innerHTML = tabItems.map(([id,icon,label]) => `<button class="tab ${page===id?'active':''}" data-page="${id}"><span>${icon}</span>${label}</button>`).join('');
+}
+function shell(content) {
+  const selector = groups.length > 1 ? `<select class="select-group" id="groupSelect" aria-label="Choisir une tontine">${groups.map(g=>`<option value="${g.id}" ${g.id===activeGroup?.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select>` : '';
+  return `<div class="top"><div class="brand"><div class="logo">₣</div><div><strong>TONTINE EXPRESS</strong><small>La confiance, tour après tour.</small></div></div><div class="top-right">${selector}<button class="btn small outline" data-action="refresh" title="Actualiser les données" aria-label="Actualiser">↻</button><span class="pill">EN LIGNE</span></div></div>${content}`;
+}
+function authScreen() {
+  navWrap.hidden = true;
+  const signup = authMode === 'signup';
+  return `<div class="auth-wrap"><div class="top"><div class="brand"><div class="logo">₣</div><div><strong>TONTINE EXPRESS</strong><small>La confiance, tour après tour.</small></div></div><span class="pill">BÊTA</span></div><section class="card"><h1>${signup?'Créer un compte':'Bienvenue'}</h1><p class="sub">${signup?'Crée ton compte pour rejoindre ou organiser une tontine.':'Connecte-toi pour retrouver tes groupes et tes cotisations.'}</p><div class="auth-switch"><button class="btn ${!signup?'primary':''}" data-action="auth-mode" data-mode="signin">Connexion</button><button class="btn ${signup?'primary':''}" data-action="auth-mode" data-mode="signup">Inscription</button></div><form data-form="${signup?'signup':'signin'}">${signup?`<div class="field"><label for="authName">Nom affiché</label><input id="authName" name="display_name" minlength="2" maxlength="80" autocomplete="name" required placeholder="Ton nom ou prénom"></div>`:''}<div class="field"><label for="authEmail">Adresse e-mail</label><input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="exemple@email.com"></div><div class="field"><label for="authPassword">Mot de passe</label><input id="authPassword" name="password" type="password" minlength="8" autocomplete="${signup?'new-password':'current-password'}" required placeholder="8 caractères minimum"></div><button class="btn primary" type="submit">${signup?'Créer mon compte':'Se connecter'}</button></form><div class="notice">Tes données de tontine sont partagées uniquement avec les membres autorisés du groupe. Tontine Express ne détient ni ne transfère l’argent.</div></section></div>`;
+}
+function emptyGroups() {
+  return `${header('Bienvenue sur Tontine Express','Crée ton premier groupe ou rejoins une tontine avec un code d’invitation.')}<section class="card"><h2>Créer une tontine</h2><form data-form="create-group"><div class="field"><label>Nom du groupe</label><input name="name" minlength="3" maxlength="100" placeholder="Ex. Tontine des amis" required></div><div class="two"><div class="field"><label>Cotisation par tour (FCFA)</label><input name="amount" type="number" min="1" step="1" value="5000" required></div><div class="field"><label>Nombre maximum de membres</label><select name="max_members">${Array.from({length:MAX_MEMBERS-MIN_MEMBERS+1},(_,i)=>i+MIN_MEMBERS).map(n=>`<option value="${n}" ${n===12?'selected':''}>${n} membres</option>`).join('')}</select></div></div><button class="btn primary" type="submit">Créer le groupe</button></form></section><section class="card"><h2>Rejoindre une tontine</h2><form data-form="join-group"><div class="field"><label>Code d’invitation</label><input name="invite_code" minlength="4" maxlength="12" autocapitalize="characters" placeholder="Ex. AB12CD34" required></div><button class="btn primary" type="submit">Rejoindre le groupe</button></form><p class="tiny">Demande le code à l’organisateur de la tontine.</p></section>`;
+}
+function memberDisplayName(member) { return member.profile?.display_name || member.profile?.email || 'Membre'; }
+function currentTurn() { return turns.find(t => t.payout_status === 'waiting') || null; }
+function turnContributions(turnId) { return contributions.filter(c => c.turn_id === turnId); }
+function contributionFor(turnId, memberId) { return contributions.find(c => c.turn_id === turnId && c.member_id === memberId) || null; }
+function isAdmin() { return ['owner','admin'].includes(activeMembership?.role); }
+function memberCount() { return members.length; }
+function confirmedCount(turnId) { return turnContributions(turnId).filter(c=>c.status==='confirmed').length; }
+function allTurnContributionsConfirmed(turnId) { return memberCount()>0 && confirmedCount(turnId)===memberCount(); }
 
-function toggleTheme(){
-  var cur=document.documentElement.getAttribute("data-theme");
-  var next=cur==="light"?"dark":"light";
-  if(cur==="light"){document.documentElement.removeAttribute("data-theme");localStorage.removeItem("tontine-theme");}
-  else{document.documentElement.setAttribute("data-theme",next);localStorage.setItem("tontine-theme",next);}
-  render();
+function homePage() {
+  if (!activeGroup) return emptyGroups();
+  const turn = currentTurn();
+  const pot = Number(activeGroup.contribution_amount) * memberCount();
+  if (!activeCycle) {
+    return `${header(esc(activeGroup.name),'Ta tontine est prête. Le premier cycle peut être lancé par l’organisateur.')}<section class="card hero"><div class="eyebrow">GROUPE ACTIF</div><div class="benef">${memberCount()} membre(s)</div><div class="amount">Cotisation par tour : <b>${money(activeGroup.contribution_amount)}</b></div></section><div class="stats"><div class="stat"><span>Montant par membre</span><b>${money(activeGroup.contribution_amount)}</b></div><div class="stat"><span>Membres actifs</span><b>${memberCount()} / ${activeGroup.max_members}</b></div><div class="stat"><span>Devise</span><b>FCFA</b></div><div class="stat"><span>État du groupe</span><b>${esc(activeGroup.status)}</b></div></div><section class="card"><h2>Prochaine étape</h2><p class="tiny">Dès que les membres sont prêts, l’organisateur peut démarrer le cycle. L’ordre des bénéficiaires sera établi à partir de l’ordre d’adhésion.</p>${isAdmin()?`<button class="btn primary" data-action="start-cycle" ${memberCount()<2?'disabled':''}>Démarrer le premier cycle</button>`:`<p class="notice">En attente du démarrage du cycle par l’organisateur.</p>`}</section>`;
+  }
+  const completed = turns.filter(t=>t.payout_status==='paid').length;
+  return `${header(esc(activeGroup.name),'Votre tontine, simplement organisée.')}<section class="card hero"><div class="eyebrow">CYCLE ${activeCycle.cycle_number} · ${turn?`TOUR ${turn.turn_position} SUR ${turns.length}`:'CYCLE TERMINÉ'}</div><div class="eyebrow">${turn?'BÉNÉFICIAIRE DU TOUR':'TOUS LES TOURS SONT TERMINÉS'}</div><div class="benef">${turn?esc(memberDisplayName(members.find(m=>m.id===turn.member_id)||{})):'Bravo à tous ! 🎉'}</div><div class="amount">Cagnotte prévue : <b>${money(pot)}</b></div><div class="progress"><i style="width:${turns.length?completed/turns.length*100:0}%"></i></div><div class="eyebrow">${completed} tour(s) terminé(s) sur ${turns.length}</div></section><div class="stats"><div class="stat"><span>Cotisation par tour</span><b>${money(activeGroup.contribution_amount)}</b></div><div class="stat"><span>Membres</span><b>${memberCount()}</b></div><div class="stat"><span>Tour en cours</span><b>${turn?turn.turn_position:'—'}</b></div><div class="stat"><span>Versements confirmés</span><b>${turn?`${confirmedCount(turn.id)} / ${memberCount()}`:'—'}</b></div></div><section class="card"><h2>Le principe</h2><p class="tiny">À chaque tour, tous les membres versent la cotisation prévue. Une fois les versements vérifiés, la cagnotte est remise au bénéficiaire désigné. Le cycle se termine après le dernier bénéficiaire.</p><div class="notice">Tontine Express ne garde pas votre argent. Les paiements se font directement entre membres, par espèces ou Mobile Money.</div></section>`;
+}
+function groupPage() {
+  if (!activeGroup) return emptyGroups();
+  const locked = Boolean(activeCycle) || contributions.length>0;
+  const list = members.map((m,i)=>`<div class="row"><div class="avatar">${i+1}</div><div class="person"><b>${esc(memberDisplayName(m))}</b><small>${m.role==='owner'?'Organisateur':m.role==='admin'?'Administrateur':'Membre'} · ${esc(m.status)}</small></div>${m.user_id===user.id?'<span class="status ok">Moi</span>':''}</div>`).join('');
+  return `${header('Mon groupe','Retrouve les participants et partage le code d’invitation.')}<section class="card"><div class="section-head" style="margin-top:0"><h2>${esc(activeGroup.name)}</h2><span class="status ${activeGroup.status==='active'?'ok':'bad'}">${esc(activeGroup.status)}</span></div><div class="two"><div class="stat"><span>Cotisation par tour</span><b>${money(activeGroup.contribution_amount)}</b></div><div class="stat"><span>Membres actifs</span><b>${memberCount()} / ${activeGroup.max_members}</b></div></div><h3>Code d’invitation</h3><div class="row"><div class="person"><div class="code">${esc(activeGroup.invite_code)}</div><small>Partage ce code avec les personnes à inviter.</small></div><button class="btn small" data-action="copy-code">Copier</button></div><button class="btn outline full" style="margin-top:8px" data-action="share-invite">Partager l’invitation</button></section><section class="card"><h2>Participants (${memberCount()})</h2>${list||'<p class="empty">Aucun membre actif.</p>'}</section><section class="card"><h2>Paramètres et sécurité</h2><p class="tiny">La limite autorisée par la base est de ${MAX_MEMBERS} membres. Le montant et les paramètres du groupe restent fixes pendant les cycles.</p>${locked?'<p class="notice warn">Le cycle a commencé : les paramètres sont verrouillés.</p>':'<p class="tiny">Tu peux encore organiser ton groupe avant le premier cycle. Les modifications de paramètres seront ajoutées dans une prochaine version.</p>'}</section>`;
+}
+function paymentsPage() {
+  if (!activeGroup) return emptyGroups();
+  if (!activeCycle) {
+    const hist = cycles.length ? `<h3>Cycles précédents</h3>${cycles.map(c=>`<div class="row"><div class="avatar">${c.cycle_number}</div><div class="person"><b>Cycle ${c.cycle_number}</b><small>${dateFR(c.starts_at)} · ${esc(c.status)}</small></div><span class="status ${c.status==='completed'?'paid':'bad'}">${esc(c.status)}</span></div>`).join('')}` : '';
+    return `${header('Versements','Aucun cycle n’est actuellement ouvert.')}<section class="card"><h2>Démarrer un cycle</h2><p class="tiny">Le cycle créera automatiquement un tour pour chaque membre actif, selon son ordre d’adhésion.</p>${isAdmin()?`<button class="btn primary" data-action="start-cycle" ${memberCount()<2?'disabled':''}>Démarrer un cycle</button>`:'<p class="notice">L’organisateur démarrera le cycle lorsqu’il sera prêt.</p>'}</section>${hist?`<section class="card">${hist}</section>`:''}`;
+  }
+  const turn = currentTurn();
+  if (!turn) return `${header('Versements','Tous les bénéficiaires ont déjà reçu leur tour.')}<section class="card"><div class="notice">Ce cycle est terminé. Actualise les données ou démarre le prochain cycle si tu es administrateur.</div>${isAdmin()?'<button class="btn primary" data-action="start-cycle" style="margin-top:12px">Démarrer le prochain cycle</button>':''}</section>`;
+  const beneficiary = members.find(m=>m.id===turn.member_id);
+  const rows = members.map((m,i)=>{
+    const contribution = contributionFor(turn.id,m.id);
+    let status = contribution ? contribution.status : 'missing';
+    const statusClass = status==='confirmed'?'paid':status==='pending'?'pending':status==='rejected'?'bad':'';
+    const label = status==='confirmed'?'Confirmée':status==='pending'?'À vérifier':status==='rejected'?'Rejetée':'Non déclarée';
+    const confirmBtn = isAdmin() && status==='pending' ? `<button class="btn small success" data-action="confirm-payment" data-id="${contribution.id}">Confirmer</button>` : '';
+    return `<div class="row"><div class="avatar">${i+1}</div><div class="person"><b>${esc(memberDisplayName(m))}</b><small>${contribution?`${esc(PAYMENT_LABELS[contribution.payment_method]||'Paiement')} · ${money(contribution.amount)}`:money(activeGroup.contribution_amount)}</small></div><span class="status ${statusClass}">${label}</span>${confirmBtn}</div>`;
+  }).join('');
+  const mine = activeMembership ? contributionFor(turn.id,activeMembership.id) : null;
+  const allConfirmed = allTurnContributionsConfirmed(turn.id);
+  const form = !mine ? `<section class="card"><h2>Déclarer mon versement</h2><p class="tiny">Enregistre ici le paiement effectué directement au bénéficiaire du tour. Un administrateur devra le vérifier.</p><form data-form="submit-payment"><div class="field"><label>Mode de paiement</label><select name="payment_method" required><option value="orange_money">Orange Money</option><option value="wave">Wave</option><option value="mtn_momo">MTN MoMo</option><option value="moov_money">Moov Money</option><option value="cash">Espèces</option><option value="other">Autre</option></select></div><div class="field"><label>Référence de paiement (facultatif)</label><input name="payment_reference" maxlength="120" placeholder="Référence de transaction"></div><button class="btn primary" type="submit">Envoyer ma déclaration · ${money(activeGroup.contribution_amount)}</button></form></section>` : `<section class="card"><h2>Mon versement</h2><p class="tiny">${mine.status==='confirmed'?'Ton versement est confirmé.':mine.status==='rejected'?'Ton versement a été rejeté. Contacte l’organisateur.':'Ta déclaration a été envoyée et attend la vérification de l’administrateur.'}</p><span class="status ${mine.status==='confirmed'?'paid':mine.status==='rejected'?'bad':'pending'}">${mine.status==='confirmed'?'Confirmée':mine.status==='rejected'?'Rejetée':'À vérifier'}</span></section>`;
+  return `${header('Versements',`Cycle ${activeCycle.cycle_number} · Tour ${turn.turn_position} sur ${turns.length}`)}<section class="card hero"><div class="eyebrow">BÉNÉFICIAIRE DU TOUR ${turn.turn_position}</div><div class="benef">${esc(beneficiary?memberDisplayName(beneficiary):'Membre')}</div><div class="amount">Cagnotte : <b>${money(Number(activeGroup.contribution_amount)*memberCount())}</b></div><div class="progress"><i style="width:${confirmedCount(turn.id)/Math.max(memberCount(),1)*100}%"></i></div><div class="eyebrow">${confirmedCount(turn.id)} cotisation(s) confirmée(s) sur ${memberCount()}</div></section><section class="card"><h2>Suivi des versements</h2>${rows}<p class="tiny" style="margin-top:10px">Les déclarations de paiement ne remplacent pas la vérification de la réception effective des fonds.</p></section>${form}<section class="card"><h2>Remise de la cagnotte</h2><p class="tiny">Une fois tous les versements confirmés et la somme remise au bénéficiaire, l’administrateur peut valider la remise pour passer au tour suivant.</p><button class="btn primary" data-action="payout-paid" ${!isAdmin()||!allConfirmed?'disabled':''}>Confirmer la remise de la cagnotte</button>${!allConfirmed?'<p class="tiny" style="margin-top:8px">Disponible lorsque tous les versements sont confirmés.</p>':''}</section>`;
+}
+function rulesPage() {
+  const rules = ['Tous les membres actifs versent la même cotisation à chaque tour.','Un seul membre reçoit la cagnotte à chaque tour, selon l’ordre défini au démarrage du cycle.','Le bénéficiaire continue de cotiser aux tours suivants jusqu’à la fin du cycle.','Les paiements sont effectués directement entre les membres. Tontine Express sert uniquement de registre partagé.','Aucun intérêt ni gain supplémentaire n’est promis : chacun reçoit une cagnotte à son tour.','Les versements déclarés doivent être vérifiés par un administrateur avant la validation de la remise.','Participez uniquement avec des personnes de confiance et des sommes que vous pouvez vous permettre de mobiliser.'];
+  return `${header('Règles de la tontine','Des règles simples pour garder la confiance.')}<section class="card"><ol>${rules.map(r=>`<li style="margin:0 0 12px">${r}</li>`).join('')}</ol></section><section class="card"><b>Important</b><p class="tiny" style="margin-top:6px">Tontine Express ne collecte, ne conserve et ne transfère aucun argent. La confirmation d’un versement est déclarative et la remise de la cagnotte doit être vérifiée par les membres.</p></section>`;
+}
+function profilePage() {
+  return `${header('Profil & données','Gère ton compte et tes informations personnelles.')}<section class="card"><h2>Mon compte</h2><p class="tiny">Adresse e-mail</p><b>${esc(user.email||'—')}</b><form data-form="update-profile" style="margin-top:12px"><div class="field"><label>Nom affiché</label><input name="display_name" minlength="2" maxlength="80" value="${esc(profile?.display_name||'')}" required></div><div class="field"><label>Téléphone (facultatif)</label><input name="phone" maxlength="30" value="${esc(profile?.phone||'')}" placeholder="+225 …"></div><button class="btn primary" type="submit">Enregistrer mon profil</button></form></section><section class="card"><h2>Sauvegarde</h2><p class="tiny">Les données sont enregistrées dans Supabase et synchronisées entre les membres autorisés du groupe.</p><div class="actions"><button class="btn" data-action="export">Exporter une sauvegarde</button><button class="btn" data-action="share-recap" ${!activeGroup?'disabled':''}>Partager le récapitulatif</button></div></section><section class="card"><h2>Session</h2><button class="btn danger full" data-action="signout">Se déconnecter</button></section>`;
 }
 
-function setMode(m){mode=m;canWrite=m==="local"||(m==="shared"&&adm)}
-function def(){return{name:"Tontine des amis",amount:1000,round:1,
-members:["Awa","Koffi","Mariam","Yao","Aya"].map(function(n){return{name:n,paid:false}}),history:[]}}
-function valid(s){return s&&typeof s.name==="string"&&Number.isInteger(s.amount)&&Number.isInteger(s.round)&&
-Array.isArray(s.members)&&s.members.length>=MINM&&s.members.every(function(m){return m&&typeof m.name==="string"&&typeof m.paid==="boolean"})&&Array.isArray(s.history)}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(valid(s))return s}catch(e){}return def()}
-function push(){inflight++;chain=chain.then(function(){return ref.set(JSON.parse(JSON.stringify(S)))}).catch(function(e){toast("Enregistrement impossible"+(e&&e.code?" ("+e.code+")":"")+".")}).then(function(){inflight--})}
-function save(){if(mode==="shared"){push();return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function banner(){var t={shared:canWrite?"● Groupe partagé · organisateur":"● Groupe partagé · lecture seule",connecting:"Connexion au groupe partagé…",error:"Groupe partagé injoignable pour l’instant"}[mode];return t?"<p class='mut' role='status'>"+t+"</p>":""}
-function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function fc(n){return Number(n).toLocaleString("fr-FR")+" FCFA"}
-function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},3200)}
-function info(){var n=S.members.length;return{n:n,done:S.round>n,ben:S.members[S.round-1],next:S.members[S.round],
-paid:S.members.filter(function(m){return m.paid}).length,pot:S.amount*n,locked:S.round>1||S.members.some(function(m){return m.paid})}}
-
-function head(t,s){return"<h1>"+t+"</h1><p class='mut'>"+s+"</p>"}
-function home(){var i=info();
-var hero=i.done?"<div class='card hero'><p class='mut'>Cycle terminé</p><p class='big'>Tout le monde a reçu son tour 🎉</p><p class='mut'>Chacun a reçu exactement ce qu’il a versé.</p></div>":
-"<div class='card hero'><p class='mut'>Tour "+S.round+" sur "+i.n+"</p><p class='mut'>Bénéficiaire</p><p class='big'>"+esc(i.ben.name)+"</p><p>Cagnotte du tour : <b>"+fc(i.pot)+"</b></p>"+
-"<div class='bar' role='progressbar' aria-valuemin='0' aria-valuemax='"+i.n+"' aria-valuenow='"+i.paid+"'><i style='width:"+(i.paid/i.n*100)+"%'></i></div><p class='mut' style='margin-top:8px'>"+i.paid+" cotisation(s) reçue(s) sur "+i.n+"</p></div>";
-return head(esc(S.name),"Épargne de groupe, sans intermédiaire")+hero+
-"<div class='grid'><div class='card stat'><span class='mut'>Cotisation</span><b>"+fc(S.amount)+"</b></div><div class='card stat'><span class='mut'>Membres</span><b>"+i.n+"</b></div>"+
-"<div class='card stat'><span class='mut'>Prochain bénéficiaire</span><b>"+(i.next&&!i.done?esc(i.next.name):"—")+"</b></div><div class='card stat'><span class='mut'>Gain net sur le cycle</span><b>0 FCFA</b></div></div>"+
-"<div class='card note' style='margin-top:12px'><p><b>Comment ça marche</b></p><p class='mut'>Sur un cycle, chaque membre verse "+fc(S.amount*i.n)+" et reçoit "+fc(S.amount*i.n)+". Aucun intérêt, aucune commission : le bénéfice est de recevoir une grosse somme d’un coup.</p></div>"}
-
-function group(){var i=info();
-var list=S.members.map(function(m,k){return"<div class='row'><span class='badge "+(k===S.round-1&&!i.done?"cur":"")+"'>"+(k+1)+"</span><span class='n'>"+esc(m.name)+"</span>"+
-(i.locked||!canWrite?"":"<button class='del' data-a='rm' data-i='"+k+"' aria-label='Retirer "+esc(m.name)+"'>Retirer</button>")+"</div>"}).join("");
-return head("Groupe","Ordre de passage (fixé avant le premier tour)")+"<div class='card'>"+list+"</div>"+
-(i.locked||!canWrite?"<p class='mut'>"+(canWrite?"Le groupe et la cotisation sont verrouillés une fois le cycle commencé, pour que les règles ne changent pas en cours de route.":"Seul l’organisateur peut modifier le groupe.")+"</p>":
-"<div class='card'><label for='nm'>Ajouter un membre</label><div class='f'><input id='nm' maxlength='24' placeholder='Prénom'><button data-a='add'>Ajouter</button></div>"+
-"<label for='am'>Cotisation par tour (FCFA)</label><div class='f'><input id='am' type='number' inputmode='numeric' step='500' min='500' max='500000' value='"+S.amount+"'><button data-a='amt'>Valider</button></div>"+
-"<p class='mut' style='margin-top:8px'>Entre 500 et 500 000, par pas de 500. Entre "+MINM+" et "+MAXM+" membres.</p></div>")}
-
-function pay(){var i=info();
-if(i.done)return head("Cotisations","Cycle terminé")+"<button class='pri' data-a='new'"+(canWrite?"":" disabled")+">Démarrer un nouveau cycle</button>"+hist();
-var rows=S.members.map(function(m,k){return"<div class='row'><span class='n'>"+esc(m.name)+"</span><button class='"+(m.paid?"ok":"")+"' data-a='tg' data-i='"+k+"' aria-pressed='"+m.paid+"'"+(canWrite?"":" disabled")+">"+(m.paid?"✓ Reçue":"En attente")+"</button></div>"}).join("");
-return head("Cotisations","Tour "+S.round+" : versez directement à "+esc(i.ben.name))+"<div class='card'>"+rows+"</div>"+
-"<button class='pri' data-a='close' "+(i.paid<i.n||!canWrite?"disabled":"")+">Clôturer le tour</button><p class='mut' style='margin-top:8px'>Le tour se clôture quand les "+i.n+" cotisations sont confirmées.</p>"+hist()}
-function hist(){if(!S.history.length)return"";
-return"<h2>Historique</h2><div class='card'>"+S.history.map(function(h){return"<div class='row'><span class='badge'>"+h.round+"</span><span class='n'>"+esc(h.who)+" a reçu <b>"+fc(h.pot)+"</b><br><span class='mut'>"+esc(h.date)+"</span></span></div>"}).join("")+"</div>"}
-
-function rules(){var r=["Chaque membre verse la même cotisation à chaque tour.","À chaque tour, un seul membre reçoit toute la cagnotte, dans l’ordre annoncé au départ.","L’argent ne passe pas par ce site : les membres se paient directement par mobile money. Le site sert de registre partagé.","Aucun frais, aucune commission, aucun intérêt promis. À la fin du cycle, chacun a reçu exactement ce qu’il a versé.","Le bénéficiaire du tour continue de cotiser aux tours suivants jusqu’à la fin du cycle.","Le groupe et le montant ne changent plus après le premier versement.","Ne participez qu’avec des personnes que vous connaissez, et seulement avec une somme que vous pouvez vous permettre de perdre."];
-return head("Règles","Simples et visibles par tous")+"<div class='card'><ol class='r'>"+r.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ol></div><div class='card note'><p><b>Méfiez-vous des faux « groupes »</b></p><p class='mut'>Une vraie tontine ne promet jamais de gain supérieur à ce que les membres ont versé, et ne récompense pas le fait de recruter.</p></div>"}
-
-function me(){var t={local:"Mode local : les données restent dans ce navigateur.",shared:canWrite?"Groupe partagé : tu es l’organisateur, tes modifications sont visibles par tous les membres.":"Groupe partagé : tu es en lecture seule, seul l’organisateur confirme les cotisations.",connecting:"Connexion au groupe partagé…",error:"Groupe partagé injoignable pour l’instant."}[mode];
-return head("Profil","Données et confidentialité")+"<div class='card'><p>"+t+"</p><p class='mut'>Ce site ne collecte aucun numéro et ne détient aucun argent.</p></div>"+(canWrite?"<button class='pri' data-a='reset'>Réinitialiser le groupe d’exemple</button>":"")}
-
-var V={home:home,group:group,pay:pay,rules:rules,me:me};
-function render(){
-  var isLight=document.documentElement.getAttribute("data-theme")==="light";
-  document.getElementById("app").innerHTML=
-  "<header class='brandbar'><div class='brand'><div class='brandmark' aria-hidden='true'><div class='brandmark-inner'></div></div><span>Tontine <span style='color:var(--acc)'>Express</span><small>Épargne collective</small></span></div><button class='theme-btn' id='themeToggle' aria-label='Changer le thème'>"+(isLight?"🌙":"☀️")+"</button></header>"+banner()+V[tab]();
-  document.getElementById("nav").innerHTML=TABS.map(function(t){return"<button data-t='"+t[0]+"'"+(t[0]===tab?" aria-current='page'":"")+"><span aria-hidden='true'>"+t[1]+"</span>"+t[2]+"</button>"}).join("");
-  var thBtn=document.getElementById("themeToggle");
-  if(thBtn)thBtn.addEventListener("click",toggleTheme);
+function render() {
+  if (!user) { app.innerHTML = authScreen(); navRender(); return; }
+  let content = '';
+  if (page==='home') content = homePage();
+  else if (page==='group') content = groupPage();
+  else if (page==='payments') content = paymentsPage();
+  else if (page==='rules') content = rulesPage();
+  else content = profilePage();
+  app.innerHTML = shell(content);
+  navRender();
 }
 
-var A={
-add:function(){var el=document.getElementById("nm"),v=el.value.trim().replace(/\s+/g," ");
-if(!v)return toast("Entre un prénom.");if(v.length>24)return toast("24 caractères maximum.");
-if(S.members.length>=MAXM)return toast("Maximum "+MAXM+" membres.");
-if(S.members.some(function(m){return m.name.toLowerCase()===v.toLowerCase()}))return toast("Ce prénom existe déjà.");
-S.members.push({name:v,paid:false});done("Membre ajouté.")},
-rm:function(k){if(S.members.length<=MINM)return toast("Il faut au moins "+MINM+" membres.");S.members.splice(k,1);done("Membre retiré.")},
-amt:function(){var v=Number(document.getElementById("am").value);
-if(!Number.isInteger(v)||v<500||v>500000||v%500!==0)return toast("Montant invalide : 500 à 500 000, par pas de 500.");
-S.amount=v;done("Cotisation mise à jour.")},
-tg:function(k){S.members[k].paid=!S.members[k].paid;done()},
-close:function(){var i=info();if(i.paid<i.n)return toast("Toutes les cotisations ne sont pas confirmées.");
-S.history.unshift({round:S.round,who:i.ben.name,pot:i.pot,date:new Date().toLocaleDateString("fr-FR")});
-S.members.forEach(function(m){m.paid=false});S.round++;done("Tour clôturé.")},
-"new":function(){S.round=1;S.history=[];S.members.forEach(function(m){m.paid=false});done("Nouveau cycle.")},
-reset:function(){if(window.confirm("Remettre l’exemple d’origine ?")){S=def();done("Exemple réinitialisé.")}}
-};
-function done(m){save();render();if(m)toast(m)}
-document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
-if(b.dataset.t){tab=b.dataset.t;render();window.scrollTo(0,0);return}
-var a=b.dataset.a;if(a&&A[a]&&!b.disabled){if(!canWrite)return toast("Lecture seule : seul l’organisateur peut modifier.");A[a](b.dataset.i===undefined?undefined:Number(b.dataset.i))}});
-(async function(){
-try{
-if(!window.claude||!window.claude.use)return;
-var d=await window.claude.use("db");if(!d)return;
-var u=await window.claude.use("user");adm=u?await u.canEdit():false;
-ref=d.doc("groups/main");setMode("connecting");render();
-var t=setTimeout(function(){setMode("error");render()},10000);
-ref.onSnapshot(function(snap){
-clearTimeout(t);
-if(inflight>0)return;
-var v=snap.exists?JSON.parse(JSON.stringify(snap.data())):null;
-if(v&&valid(v)){if(mode!=="shared"||JSON.stringify(v)!==JSON.stringify(S)){S=v;setMode("shared");render()}return}
-S=def();setMode("shared");render()
-},function(){clearTimeout(t);setMode("error");render()});
-}catch(e){}
-})();
-render();
-})();
+async function ensureProfile(currentUser) {
+  const {data,error} = await db.from('profiles').select('id,display_name,phone').eq('id',currentUser.id).maybeSingle();
+  if (error) throw error;
+  if (data) { profile = data; return; }
+  const displayName = String(currentUser.user_metadata?.display_name || currentUser.email?.split('@')[0] || 'Membre').trim().slice(0,80);
+  const result = await db.from('profiles').upsert({id:currentUser.id,display_name:displayName},{onConflict:'id'}).select('id,display_name,phone').single();
+  if (result.error) throw result.error;
+  profile = result.data;
+}
+
+async function loadGroupDetails(groupId) {
+  const {data:memberRows,error:memberError} = await db.from('tontine_members')
+    .select('id,tontine_id,user_id,role,status,joined_at')
+    .eq('tontine_id',groupId).eq('status','active').order('joined_at',{ascending:true}).order('id',{ascending:true});
+  if (memberError) throw memberError;
+  const userIds = [...new Set((memberRows||[]).map(m=>m.user_id))];
+  let profileRows = [];
+  if (userIds.length) {
+    const p = await db.from('profiles').select('id,display_name,phone').in('id',userIds);
+    if (p.error) throw p.error;
+    profileRows = p.data || [];
+  }
+  const profileMap = new Map(profileRows.map(p=>[p.id,p]));
+  members = (memberRows||[]).map(m=>({...m,profile:profileMap.get(m.user_id)||null}));
+  activeMembership = members.find(m=>m.user_id===user.id) || null;
+
+  const cycleResult = await db.from('tontine_cycles').select('id,tontine_id,cycle_number,status,starts_at,ends_at,created_by,created_at')
+    .eq('tontine_id',groupId).order('cycle_number',{ascending:false});
+  if (cycleResult.error) throw cycleResult.error;
+  cycles = cycleResult.data || [];
+  activeCycle = cycles.find(c=>c.status==='open') || null;
+  turns = [];
+  contributions = [];
+  if (activeCycle) {
+    const [turnResult,contributionResult] = await Promise.all([
+      db.from('cycle_turns').select('id,cycle_id,member_id,turn_position,payout_status,paid_at').eq('cycle_id',activeCycle.id).order('turn_position',{ascending:true}),
+      db.from('contributions').select('id,cycle_id,turn_id,member_id,amount,status,payment_method,payment_reference,submitted_at,confirmed_by,confirmed_at').eq('cycle_id',activeCycle.id).order('submitted_at',{ascending:true})
+    ]);
+    if (turnResult.error) throw turnResult.error;
+    if (contributionResult.error) throw contributionResult.error;
+    turns = turnResult.data || [];
+    contributions = contributionResult.data || [];
+  }
+}
+
+async function attachRealtime(groupId,cycleId) {
+  if (channel) { try { await db.removeChannel(channel); } catch (_) {} channel = null; }
+  let ch = db.channel(`tontine-${groupId}-${cycleId||'sans-cycle'}`)
+    .on('postgres_changes',{event:'*',schema:'public',table:'tontine_members',filter:`tontine_id=eq.${groupId}`},scheduleReload)
+    .on('postgres_changes',{event:'*',schema:'public',table:'tontine_cycles',filter:`tontine_id=eq.${groupId}`},scheduleReload);
+  if (cycleId) {
+    ch = ch.on('postgres_changes',{event:'*',schema:'public',table:'cycle_turns',filter:`cycle_id=eq.${cycleId}`},scheduleReload)
+      .on('postgres_changes',{event:'*',schema:'public',table:'contributions',filter:`cycle_id=eq.${cycleId}`},scheduleReload);
+  }
+  channel = ch.subscribe();
+}
+function scheduleReload() {
+  clearTimeout(reloadTimer);
+  reloadTimer = setTimeout(()=>loadAll(true),500);
+}
+
+async function loadAll(quiet=false) {
+  if (!user || loading) return;
+  loading = true;
+  try {
+    await ensureProfile(user);
+    const m = await db.from('tontine_members').select('id,tontine_id,user_id,role,status,joined_at').eq('user_id',user.id).eq('status','active').order('joined_at',{ascending:false});
+    if (m.error) throw m.error;
+    memberships = m.data || [];
+    const ids = [...new Set(memberships.map(row=>row.tontine_id))];
+    if (ids.length) {
+      const g = await db.from('tontines').select('id,created_by,name,contribution_amount,currency,max_members,status,created_at,invite_code').in('id',ids).order('created_at',{ascending:false});
+      if (g.error) throw g.error;
+      groups = (g.data||[]).map(row=>({...row,membership:memberships.find(mb=>mb.tontine_id===row.id)}));
+    } else groups = [];
+    const storedGroup = localStorage.getItem('tontine-express-selected-group');
+    activeGroup = groups.find(g=>g.id===storedGroup) || groups[0] || null;
+    if (activeGroup) {
+      await loadGroupDetails(activeGroup.id);
+      localStorage.setItem('tontine-express-selected-group',activeGroup.id);
+      await attachRealtime(activeGroup.id,activeCycle?.id||null);
+    } else {
+      activeMembership = null; members=[]; cycles=[]; activeCycle=null; turns=[]; contributions=[];
+      if (channel) { try { await db.removeChannel(channel); } catch (_) {} channel=null; }
+    }
+    lastError = '';
+    render();
+  } catch (error) {
+    lastError = errorMessage(error);
+    if (!quiet) toast(lastError);
+    render();
+  } finally { loading = false; }
+}
+
+async function doSignUp(form,button) {
+  const fd = new FormData(form);
+  const name = String(fd.get('display_name')||'').trim();
+  const email = String(fd.get('email')||'').trim().toLowerCase();
+  const password = String(fd.get('password')||'');
+  if (name.length<2) return toast('Le nom doit contenir au moins 2 caractères.');
+  busyButton(button,true,'Création…');
+  const {data,error} = await db.auth.signUp({email,password,options:{data:{display_name:name}}});
+  busyButton(button,false);
+  if (error) return toast(errorMessage(error));
+  if (data.session) {
+    user = data.user;
+    await loadAll();
+    toast('Compte créé avec succès.');
+  } else {
+    toast('Compte créé. Consulte ton e-mail pour confirmer ton adresse, puis connecte-toi.');
+    authMode='signin'; render();
+  }
+}
+async function doSignIn(form,button) {
+  const fd = new FormData(form);
+  const email = String(fd.get('email')||'').trim().toLowerCase();
+  const password = String(fd.get('password')||'');
+  busyButton(button,true,'Connexion…');
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+  busyButton(button,false);
+  if (error) return toast(errorMessage(error));
+  user = data.user;
+  await loadAll();
+  toast('Connexion réussie.');
+}
+
+async function createGroup(form,button) {
+  const fd = new FormData(form);
+  const name = String(fd.get('name')||'').trim();
+  const amount = Number(fd.get('amount'));
+  const maxMembers = Number(fd.get('max_members'));
+  if (name.length<3 || name.length>100) return toast('Le nom doit contenir entre 3 et 100 caractères.');
+  if (!Number.isFinite(amount) || amount<=0) return toast('Indique une cotisation valide.');
+  if (!Number.isInteger(maxMembers) || maxMembers<MIN_MEMBERS || maxMembers>MAX_MEMBERS) return toast(`Choisis entre ${MIN_MEMBERS} et ${MAX_MEMBERS} membres.`);
+  busyButton(button,true,'Création…');
+  const {data,error} = await db.rpc('create_tontine',{p_name:name,p_contribution_amount:amount,p_max_members:maxMembers});
+  busyButton(button,false);
+  if (error) return toast(errorMessage(error));
+  localStorage.setItem('tontine-express-selected-group',data);
+  await loadAll();
+  page='group'; render(); toast('Tontine créée. Partage le code d’invitation.');
+}
+async function joinGroup(form,button) {
+  const fd = new FormData(form);
+  const code = String(fd.get('invite_code')||'').trim().toUpperCase();
+  if (code.length<4) return toast('Saisis un code d’invitation valide.');
+  busyButton(button,true,'Vérification…');
+  const {data,error} = await db.rpc('join_tontine_by_code',{p_invite_code:code});
+  busyButton(button,false);
+  if (error) return toast(errorMessage(error));
+  localStorage.setItem('tontine-express-selected-group',data);
+  await loadAll(); page='home'; render(); toast('Tu as rejoint le groupe.');
+}
+async function startCycle(button) {
+  if (!activeGroup || !isAdmin()) return toast('Seul un administrateur peut démarrer un cycle.');
+  if (memberCount()<2) return toast('Il faut au moins deux membres actifs.');
+  if (!confirm('Démarrer un cycle avec les membres actifs et leur ordre actuel ?')) return;
+  busyButton(button,true,'Démarrage…');
+  const {data,error} = await db.rpc('create_tontine_cycle',{p_tontine_id:activeGroup.id,p_starts_at:new Date().toISOString().slice(0,10)});
+  busyButton(button,false);
+  if (error) return toast(errorMessage(error));
+  await loadAll(); page='payments'; render(); toast('Cycle démarré.');
+}
+async function submitPayment(form,button) {
+  if (!activeCycle || !activeMembership) return toast('Aucun cycle ouvert pour ton compte.');
+  const turn = currentTurn();
+  if (!turn) return toast('Aucun tour en attente.');
+  if (contributionFor(turn.id,activeMembership.id)) return toast('Ta déclaration pour ce tour existe déjà.');
+  const fd = new FormData(form);
+  const method = String(fd.get('payment_method')||'other');
+  const reference = String(fd.get('payment_reference')||'').trim().slice(0,120);
+  busyButton(button,true,'Enregistrement…');
+  const {error} = await db.from('contributions').insert({
+    cycle_id:activeCycle.id,
+    turn_id:turn.id,
+    member_id:activeMembership.id,
+    amount:Number(activeGroup.contribution_amount),
+    status:'pending',
+    payment_method:method,
+    payment_reference:reference||null
+  });
+  busyButton(button,false);
+  if (error) return toast(errorMessage(error));
+  await loadAll(true); toast('Déclaration envoyée. En attente de confirmation.');
+}
+async function confirmPayment(contributionId,button) {
+  if (!isAdmin()) return toast('Action réservée aux administrateurs.');
+  busyButton(button,true,'Validation…');
+  const {error} = await db.from('contributions').update({status:'confirmed',confirmed_by:user.id,confirmed_at:new Date().toISOString()}).eq('id',contributionId);
+  busyButton(button,false);
+  if (error) return toast(errorMessage(error));
+  await loadAll(true); toast('Versement confirmé.');
+}
+async function confirmPayout(button) {
+  const turn = currentTurn();
+  if (!isAdmin() || !turn) return toast('Action réservée à l’administrateur.');
+  if (!allTurnContributionsConfirmed(turn.id)) return toast('Tous les versements doivent être confirmés avant la remise.');
+  if (!confirm('Confirmer que la cagnotte a réellement été remise au bénéficiaire ?')) return;
+  busyButton(button,true,'Validation…');
+  const {error:turnError} = await db.from('cycle_turns').update({payout_status:'paid',paid_at:new Date().toISOString()}).eq('id',turn.id);
+  if (turnError) { busyButton(button,false); return toast(errorMessage(turnError)); }
+  const {data:remaining,error:remainingError} = await db.from('cycle_turns').select('id,payout_status').eq('cycle_id',activeCycle.id);
+  if (remainingError) { busyButton(button,false); return toast(errorMessage(remainingError)); }
+  if ((remaining||[]).every(t=>t.payout_status==='paid')) {
+    const {error:cycleError} = await db.from('tontine_cycles').update({status:'completed',ends_at:new Date().toISOString().slice(0,10)}).eq('id',activeCycle.id);
+    if (cycleError) { busyButton(button,false); return toast(errorMessage(cycleError)); }
+  }
+  busyButton(button,false);
+  await loadAll(true); toast('Remise enregistrée.');
+}
+async function updateProfile(form,button) {
+  const fd = new FormData(form);
+  const displayName = String(fd.get('display_name')||'').trim();
+  const phone = String(fd.get('phone')||'').trim();
+  if (displayName.length<2 || displayName.length>80) return toast('Le nom doit contenir entre 2 et 80 caractères.');
+  busyButton(button,true,'Enregistrement…');
+  const {data,error} = await db.from('profiles').update({display_name:displayName,phone:phone||null,updated_at:new Date().toISOString()}).eq('id',user.id).select('id,display_name,phone').single();
+  busyButton(button,false);
+  if (error) return toast(errorMessage(error));
+  profile=data; await loadAll(true); toast('Profil mis à jour.');
+}
+function inviteText() { return `Rejoins ma tontine « ${activeGroup.name} » sur Tontine Express.\nCode d’invitation : ${activeGroup.invite_code}\nCotisation par tour : ${money(activeGroup.contribution_amount)}.`; }
+async function shareText(title,text) {
+  try {
+    if (navigator.share) await navigator.share({title,text});
+    else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); toast('Texte copié.'); }
+    else toast('Le partage n’est pas disponible sur ce navigateur.');
+  } catch (error) { if (error?.name!=='AbortError') toast('Impossible de partager ce texte.'); }
+}
+function exportData() {
+  const snapshot = {exported_at:new Date().toISOString(),account:{email:user.email,profile},group:activeGroup,members,cycles,active_cycle:activeCycle,turns,contributions};
+  const blob = new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='sauvegarde-tontine-express.json'; a.click(); URL.revokeObjectURL(url);
+}
+
+async function handleAction(action,button) {
+  switch(action) {
+    case 'auth-mode': authMode=button.dataset.mode==='signup'?'signup':'signin'; render(); break;
+    case 'refresh': await loadAll(); toast('Données actualisées.'); break;
+    case 'signout': { const {error}=await db.auth.signOut(); if(error) return toast(errorMessage(error)); user=null; profile=null; groups=[]; activeGroup=null; if(channel) await db.removeChannel(channel); channel=null; authMode='signin'; render(); break; }
+    case 'start-cycle': await startCycle(button); break;
+    case 'confirm-payment': await confirmPayment(button.dataset.id,button); break;
+    case 'payout-paid': await confirmPayout(button); break;
+    case 'copy-code': if(activeGroup) { try { await navigator.clipboard.writeText(activeGroup.invite_code); toast('Code copié.'); } catch (_) { toast(`Code : ${activeGroup.invite_code}`); } } break;
+    case 'share-invite': if(activeGroup) await shareText('Invitation Tontine Express',inviteText()); break;
+    case 'export': exportData(); break;
+    case 'share-recap': if(activeGroup) await shareText('Récapitulatif Tontine Express',`${activeGroup.name}\nCotisation : ${money(activeGroup.contribution_amount)}\nMembres : ${memberCount()}\nCycle : ${activeCycle?.cycle_number||'aucun'}\nCode : ${activeGroup.invite_code}`); break;
+  }
+}
+
+document.addEventListener('click', async event => {
+  const pageButton = event.target.closest('[data-page]');
+  if (pageButton) { page=pageButton.dataset.page; render(); return; }
+  const button = event.target.closest('[data-action]');
+  if (button && !button.disabled) {
+    try { await handleAction(button.dataset.action,button); }
+    catch(error) { toast(errorMessage(error)); }
+  }
+});
+document.addEventListener('change', async event => {
+  if (event.target.id==='groupSelect') {
+    localStorage.setItem('tontine-express-selected-group',event.target.value);
+    await loadAll();
+  }
+});
+document.addEventListener('submit', async event => {
+  const form=event.target.closest('form[data-form]');
+  if (!form) return;
+  event.preventDefault();
+  const button=form.querySelector('button[type="submit"]')||form.querySelector('button:not([type])');
+  try {
+    switch(form.dataset.form) {
+      case 'signup': await doSignUp(form,button); break;
+      case 'signin': await doSignIn(form,button); break;
+      case 'create-group': await createGroup(form,button); break;
+      case 'join-group': await joinGroup(form,button); break;
+      case 'submit-payment': await submitPayment(form,button); break;
+      case 'update-profile': await updateProfile(form,button); break;
+    }
+  } catch(error) { busyButton(button,false); toast(errorMessage(error)); }
+});
+
+db.auth.onAuthStateChange((_event,session)=>{
+  user=session?.user||null;
+  // Laisser le callback Auth se terminer avant d'effectuer des requêtes PostgREST.
+  queueMicrotask(async()=>{
+    if (user) await loadAll(true);
+    else { profile=null; groups=[]; activeGroup=null; if(channel) { await db.removeChannel(channel); channel=null; } render(); }
+  });
+});
+
+const {data:{session},error:sessionError}=await db.auth.getSession();
+if (sessionError) toast(errorMessage(sessionError));
+user=session?.user||null;
+if (user) await loadAll(); else render();
 </script>
 </body>
 </html>
-
