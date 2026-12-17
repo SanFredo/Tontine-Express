@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -8,11 +9,78 @@
 <title>Tontine Express</title>
 <style>
 :root{--bg:#0c1020;--panel:#151b30;--panel2:#1d2540;--text:#f5f7ff;--muted:#aab3ca;--line:#2a3554;--purple:#8165ff;--pink:#ed5ca8;--green:#39d9a0;--red:#ff7185;--yellow:#f5c86a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#25204e 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:92px;min-height:100vh}
-main{max-width:680px;margin:auto;padding:22px 16px 32px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px #8165ff44;flex:none}.brand strong{font-size:18px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px}.pill{border:1px solid #3c4566;color:#c9c6ff;border-radius:30px;padding:6px 10px;font-size:11px;white-space:nowrap}
-h1{font-size:25px;line-height:1.2;margin:0 0 5px}h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:16px 0 8px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
-.card{background:linear-gradient(145deg,#1a2038,#13192c);border:1px solid var(--line);border-radius:20px;padding:17px;margin:0 0 13px;box-shadow:0 10px 30px #0002}.hero{background:linear-gradient(120deg,#5c48d8,#a43b91);border:0;padding:20px}.hero .eyebrow{font-size:12px;color:#eee5ff}.hero .benef{font-size:29px;font-weight:850;margin:5px 0}.hero .amount{font-size:14px;color:#f2eaff}.progress{height:8px;background:#ffffff35;border-radius:9px;overflow:hidden;margin:14px 0 7px}.progress i{display:block;height:100%;background:white;border-radius:9px}.tiny{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:19px;margin-top:3px;overflow-wrap:anywhere}.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px;gap:8px}.row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.avatar{width:34px;height:34px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-weight:700;color:#d9d2ff;flex:none}.person{flex:1;min-width:0}.person b{display:block;font-size:14px;overflow-wrap:anywhere}.person small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}.status{font-size:11px;border-radius:20px;padding:5px 9px;background:#2b3148;color:var(--muted);white-space:nowrap}.status.paid,.status.ok{background:#123d36;color:#6df0c1}.status.pending{background:#483b20;color:#f8d98a}.status.bad{background:#482335;color:#ff9bad}
-.btn{border:0;border-radius:13px;padding:11px 14px;background:var(--panel2);color:var(--text);font:inherit;font-weight:650;cursor:pointer;min-height:42px}.btn.primary{background:linear-gradient(120deg,var(--purple),var(--pink));color:white;width:100%}.btn.success{background:#145340;color:#8bffd1}.btn.danger{color:#ff9bad;background:#482335}.btn.outline{background:transparent;border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.small{padding:7px 10px;min-height:34px;font-size:12px}.btn.full{width:100%}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1426;color:white;font:inherit;outline:none;min-height:44px}.field input:focus,.field select:focus{border-color:var(--purple)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.notice{border-left:3px solid var(--green);padding:10px 12px;background:#122b2b;border-radius:0 12px 12px 0;color:#c7f5e5;font-size:12px;margin-top:12px}.notice.warn{border-color:var(--yellow);background:#2e2819;color:#f9e8b7}.empty{text-align:center;color:var(--muted);padding:20px 5px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#10162aee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}.tabs-inner{width:100%;max-width:680px;display:flex;gap:4px}.tab{flex:1;border:0;background:none;color:var(--muted);padding:7px 3px;border-radius:12px;font:inherit;font-size:10px;cursor:pointer}.tab span{display:block;font-size:19px;margin-bottom:2px}.tab.active{background:#272744;color:white}.muted{color:var(--muted)}.history{font-size:13px}.toast{position:fixed;left:50%;bottom:94px;transform:translateX(-50%);background:#f4f3ff;color:#17142d;padding:10px 16px;border-radius:12px;display:none;z-index:9;box-shadow:0 8px 30px #0006;max-width:90%;font-size:13px}.auth-wrap{max-width:460px;margin:7vh auto 0}.auth-wrap .card{padding:22px}.auth-switch{display:flex;gap:8px;margin-bottom:14px}.auth-switch .btn{flex:1}.divider{height:1px;background:var(--line);margin:16px 0}.code{font-weight:850;letter-spacing:3px;font-size:22px;color:#e1d9ff}.select-group{max-width:240px;background:#0e1426;color:white;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:12px}.top-right{display:flex;align-items:center;gap:8px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#25204e 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:92px;min-height:100vh}
+main{max-width:680px;margin:auto;padding:22px 16px 32px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px}
+.brand{display:flex;gap:11px;align-items:center}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px #8165ff44;flex:none}
+.brand strong{font-size:18px;letter-spacing:.2px}
+.brand small{display:block;color:var(--muted);font-size:11px}
+.pill{border:1px solid #3c4566;color:#c9c6ff;border-radius:30px;padding:6px 10px;font-size:11px;white-space:nowrap}
+h1{font-size:25px;line-height:1.2;margin:0 0 5px}
+h2{font-size:17px;margin:0 0 13px}
+h3{font-size:14px;margin:16px 0 8px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.card{background:linear-gradient(145deg,#1a2038,#13192c);border:1px solid var(--line);border-radius:20px;padding:17px;margin:0 0 13px;box-shadow:0 10px 30px #0002}
+.hero{background:linear-gradient(120deg,#5c48d8,#a43b91);border:0;padding:20px}
+.hero .eyebrow{font-size:12px;color:#eee5ff}
+.hero .benef{font-size:29px;font-weight:850;margin:5px 0}
+.hero .amount{font-size:14px;color:#f2eaff}
+.progress{height:8px;background:#ffffff35;border-radius:9px;overflow:hidden;margin:14px 0 7px}
+.progress i{display:block;height:100%;background:white;border-radius:9px}
+.tiny{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}
+.stat span{display:block;color:var(--muted);font-size:11px}
+.stat b{display:block;font-size:19px;margin-top:3px;overflow-wrap:anywhere}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px;gap:8px}
+.row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.avatar{width:34px;height:34px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-weight:700;color:#d9d2ff;flex:none}
+.person{flex:1;min-width:0}
+.person b{display:block;font-size:14px;overflow-wrap:anywhere}
+.person small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.status{font-size:11px;border-radius:20px;padding:5px 9px;background:#2b3148;color:var(--muted);white-space:nowrap}
+.status.paid,.status.ok{background:#123d36;color:#6df0c1}
+.status.pending{background:#483b20;color:#f8d98a}
+.status.bad{background:#482335;color:#ff9bad}
+.btn{border:0;border-radius:13px;padding:11px 14px;background:var(--panel2);color:var(--text);font:inherit;font-weight:650;cursor:pointer;min-height:42px}
+.btn.primary{background:linear-gradient(120deg,var(--purple),var(--pink));color:white;width:100%}
+.btn.success{background:#145340;color:#8bffd1}
+.btn.danger{color:#ff9bad;background:#482335}
+.btn.outline{background:transparent;border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.small{padding:7px 10px;min-height:34px;font-size:12px}
+.btn.full{width:100%}
+.field{margin:11px 0}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1426;color:white;font:inherit;outline:none;min-height:44px}
+.field input:focus,.field select:focus{border-color:var(--purple)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions .btn{flex:1}
+.notice{border-left:3px solid var(--green);padding:10px 12px;background:#122b2b;border-radius:0 12px 12px 0;color:#c7f5e5;font-size:12px;margin-top:12px}
+.notice.warn{border-color:var(--yellow);background:#2e2819;color:#f9e8b7}
+.empty{text-align:center;color:var(--muted);padding:20px 5px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#10162aee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tabs-inner{width:100%;max-width:680px;display:flex;gap:4px}
+.tab{flex:1;border:0;background:none;color:var(--muted);padding:7px 3px;border-radius:12px;font:inherit;font-size:10px;cursor:pointer}
+.tab span{display:block;font-size:19px;margin-bottom:2px}
+.tab.active{background:#272744;color:white}
+.muted{color:var(--muted)}
+.history{font-size:13px}
+.toast{position:fixed;left:50%;bottom:94px;transform:translateX(-50%);background:#f4f3ff;color:#17142d;padding:10px 16px;border-radius:12px;display:none;z-index:9;box-shadow:0 8px 30px #0006;max-width:90%;font-size:13px}
+.auth-wrap{max-width:460px;margin:7vh auto 0}
+.auth-wrap .card{padding:22px}
+.auth-switch{display:flex;gap:8px;margin-bottom:14px}
+.auth-switch .btn{flex:1}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.code{font-weight:850;letter-spacing:3px;font-size:22px;color:#e1d9ff}
+.select-group{max-width:240px;background:#0e1426;color:white;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:12px}
+.top-right{display:flex;align-items:center;gap:8px}
+.spinner{display:inline-block;width:15px;height:15px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media(min-width:560px){main{padding-top:30px}.hero .benef{font-size:34px}.auth-wrap{margin-top:9vh}}
 </style>
 </head>
@@ -25,23 +93,45 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.120.1';
 
 'use strict';
 
-// Configuration du projet TONTINE EXPRESS (clé publishable, prévue pour le navigateur).
+// Configuration Supabase de Tontine Express.
 const SUPABASE_URL = 'https://mqwrrbgobpjazpmqmird.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GhNqbCiJ_uG0KWphJU1Zag_wTm3169z';
+
 const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
+  }
 });
 
 const MIN_MEMBERS = 3;
-const MAX_MEMBERS = 12; // Limite définie dans la base de données.
+const MAX_MEMBERS = 12;
+
 const app = document.getElementById('app');
 const tabsEl = document.getElementById('tabs');
 const navWrap = document.getElementById('nav-wrap');
 const toastEl = document.getElementById('toast');
+
 const money = value => `${Number(value || 0).toLocaleString('fr-FR')} FCFA`;
-const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[ch]));
+
 const dateFR = value => value ? new Date(value).toLocaleDateString('fr-FR') : '—';
-const PAYMENT_LABELS = { cash:'Espèces', orange_money:'Orange Money', mtn_momo:'MTN MoMo', moov_money:'Moov Money', wave:'Wave', other:'Autre' };
+
+const PAYMENT_LABELS = {
+  cash:'Espèces',
+  orange_money:'Orange Money',
+  mtn_momo:'MTN MoMo',
+  moov_money:'Moov Money',
+  wave:'Wave',
+  other:'Autre'
+};
 
 let user = null;
 let profile = null;
@@ -61,55 +151,173 @@ let reloadTimer = null;
 let loading = false;
 let lastError = '';
 
-const tabItems = [['home','⌂','Accueil'],['group','♧','Groupe'],['payments','₣','Versements'],['rules','▤','Règles'],['profile','◎','Profil']];
+const tabItems = [
+  ['home','⌂','Accueil'],
+  ['group','♧','Groupe'],
+  ['payments','₣','Versements'],
+  ['rules','▤','Règles'],
+  ['profile','◎','Profil']
+];
 
 function toast(message) {
   toastEl.textContent = message;
   toastEl.style.display = 'block';
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
+  toast.timer = setTimeout(() => {
+    toastEl.style.display = 'none';
+  }, 3200);
 }
+
 function errorMessage(error) {
   console.error(error);
   const msg = error?.message || 'Une erreur est survenue.';
+
   if (/Invalid login credentials/i.test(msg)) return 'Adresse e-mail ou mot de passe incorrect.';
   if (/Email not confirmed/i.test(msg)) return 'Confirme d’abord ton adresse e-mail depuis le message reçu.';
   if (/Invitation code not found/i.test(msg)) return 'Code d’invitation invalide ou groupe indisponible.';
   if (/reached its member limit/i.test(msg)) return 'Ce groupe a déjà atteint sa limite de membres.';
   if (/duplicate key/i.test(msg)) return 'Cette opération existe déjà.';
   if (/row-level security|permission denied/i.test(msg)) return 'Action non autorisée pour ton compte. Vérifie ton rôle dans le groupe.';
+
   return msg;
 }
+
 function busyButton(button, busy, label='Traitement…') {
   if (!button) return;
-  if (busy) { button.dataset.oldLabel = button.innerHTML; button.disabled = true; button.innerHTML = `<span class="spinner"></span> ${label}`; }
-  else { button.disabled = false; if (button.dataset.oldLabel) button.innerHTML = button.dataset.oldLabel; delete button.dataset.oldLabel; }
+
+  if (busy) {
+    button.dataset.oldLabel = button.innerHTML;
+    button.disabled = true;
+    button.innerHTML = `<span class="spinner"></span> ${label}`;
+  } else {
+    button.disabled = false;
+    if (button.dataset.oldLabel) button.innerHTML = button.dataset.oldLabel;
+    delete button.dataset.oldLabel;
+  }
 }
-function header(title, description) { return `<h1>${title}</h1><p class="sub">${description}</p>`; }
+
+function header(title, description) {
+  return `<h1>${title}</h1><p class="sub">${description}</p>`;
+}
+
 function navRender() {
   navWrap.hidden = !user;
-  tabsEl.innerHTML = tabItems.map(([id,icon,label]) => `<button class="tab ${page===id?'active':''}" data-page="${id}"><span>${icon}</span>${label}</button>`).join('');
+  tabsEl.innerHTML = tabItems.map(([id,icon,label]) =>
+    `<button class="tab ${page===id?'active':''}" data-page="${id}"><span>${icon}</span>${label}</button>`
+  ).join('');
 }
+
 function shell(content) {
-  const selector = groups.length > 1 ? `<select class="select-group" id="groupSelect" aria-label="Choisir une tontine">${groups.map(g=>`<option value="${g.id}" ${g.id===activeGroup?.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select>` : '';
-  return `<div class="top"><div class="brand"><div class="logo">₣</div><div><strong>TONTINE EXPRESS</strong><small>La confiance, tour après tour.</small></div></div><div class="top-right">${selector}<button class="btn small outline" data-action="refresh" title="Actualiser les données" aria-label="Actualiser">↻</button><span class="pill">EN LIGNE</span></div></div>${content}`;
+  const selector = groups.length > 1
+    ? `<select class="select-group" id="groupSelect" aria-label="Choisir une tontine">${groups.map(g =>
+      `<option value="${g.id}" ${g.id===activeGroup?.id?'selected':''}>${esc(g.name)}</option>`
+    ).join('')}</select>`
+    : '';
+
+  return `<div class="top">
+    <div class="brand">
+      <div class="logo">₣</div>
+      <div><strong>TONTINE EXPRESS</strong><small>La confiance, tour après tour.</small></div>
+    </div>
+    <div class="top-right">
+      ${selector}
+      <button class="btn small outline" data-action="refresh" title="Actualiser les données" aria-label="Actualiser">↻</button>
+      <span class="pill">EN LIGNE</span>
+    </div>
+  </div>${content}`;
 }
+
 function authScreen() {
   navWrap.hidden = true;
   const signup = authMode === 'signup';
-  return `<div class="auth-wrap"><div class="top"><div class="brand"><div class="logo">₣</div><div><strong>TONTINE EXPRESS</strong><small>La confiance, tour après tour.</small></div></div><span class="pill">BÊTA</span></div><section class="card"><h1>${signup?'Créer un compte':'Bienvenue'}</h1><p class="sub">${signup?'Crée ton compte pour rejoindre ou organiser une tontine.':'Connecte-toi pour retrouver tes groupes et tes cotisations.'}</p><div class="auth-switch"><button class="btn ${!signup?'primary':''}" data-action="auth-mode" data-mode="signin">Connexion</button><button class="btn ${signup?'primary':''}" data-action="auth-mode" data-mode="signup">Inscription</button></div><form data-form="${signup?'signup':'signin'}">${signup?`<div class="field"><label for="authName">Nom affiché</label><input id="authName" name="display_name" minlength="2" maxlength="80" autocomplete="name" required placeholder="Ton nom ou prénom"></div>`:''}<div class="field"><label for="authEmail">Adresse e-mail</label><input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="exemple@email.com"></div><div class="field"><label for="authPassword">Mot de passe</label><input id="authPassword" name="password" type="password" minlength="8" autocomplete="${signup?'new-password':'current-password'}" required placeholder="8 caractères minimum"></div><button class="btn primary" type="submit">${signup?'Créer mon compte':'Se connecter'}</button></form><div class="notice">Tes données de tontine sont partagées uniquement avec les membres autorisés du groupe. Tontine Express ne détient ni ne transfère l’argent.</div></section></div>`;
+
+  return `<div class="auth-wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">₣</div>
+        <div><strong>TONTINE EXPRESS</strong><small>La confiance, tour après tour.</small></div>
+      </div>
+      <span class="pill">BÊTA</span>
+    </div>
+    <section class="card">
+      <h1>${signup?'Créer un compte':'Bienvenue'}</h1>
+      <p class="sub">${signup?'Crée ton compte pour rejoindre ou organiser une tontine.':'Connecte-toi pour retrouver tes groupes et tes cotisations.'}</p>
+      <div class="auth-switch">
+        <button class="btn ${!signup?'primary':''}" data-action="auth-mode" data-mode="signin">Connexion</button>
+        <button class="btn ${signup?'primary':''}" data-action="auth-mode" data-mode="signup">Inscription</button>
+      </div>
+      <form data-form="${signup?'signup':'signin'}">
+        ${signup?`<div class="field"><label for="authName">Nom affiché</label><input id="authName" name="display_name" minlength="2" maxlength="80" autocomplete="name" required placeholder="Ton nom ou prénom"></div>`:''}
+        <div class="field"><label for="authEmail">Adresse e-mail</label><input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="exemple@email.com"></div>
+        <div class="field"><label for="authPassword">Mot de passe</label><input id="authPassword" name="password" type="password" minlength="8" autocomplete="${signup?'new-password':'current-password'}" required placeholder="8 caractères minimum"></div>
+        <button class="btn primary" type="submit">${signup?'Créer mon compte':'Se connecter'}</button>
+      </form>
+      <div class="notice">Tes données de tontine sont partagées uniquement avec les membres autorisés du groupe. Tontine Express ne détient ni ne transfère l’argent.</div>
+    </section>
+  </div>`;
 }
+
 function emptyGroups() {
-  return `${header('Bienvenue sur Tontine Express','Crée ton premier groupe ou rejoins une tontine avec un code d’invitation.')}<section class="card"><h2>Créer une tontine</h2><form data-form="create-group"><div class="field"><label>Nom du groupe</label><input name="name" minlength="3" maxlength="100" placeholder="Ex. Tontine des amis" required></div><div class="two"><div class="field"><label>Cotisation par tour (FCFA)</label><input name="amount" type="number" min="1" step="1" value="5000" required></div><div class="field"><label>Nombre maximum de membres</label><select name="max_members">${Array.from({length:MAX_MEMBERS-MIN_MEMBERS+1},(_,i)=>i+MIN_MEMBERS).map(n=>`<option value="${n}" ${n===12?'selected':''}>${n} membres</option>`).join('')}</select></div></div><button class="btn primary" type="submit">Créer le groupe</button></form></section><section class="card"><h2>Rejoindre une tontine</h2><form data-form="join-group"><div class="field"><label>Code d’invitation</label><input name="invite_code" minlength="4" maxlength="12" autocapitalize="characters" placeholder="Ex. AB12CD34" required></div><button class="btn primary" type="submit">Rejoindre le groupe</button></form><p class="tiny">Demande le code à l’organisateur de la tontine.</p></section>`;
+  return `${header('Bienvenue sur Tontine Express','Crée ton premier groupe ou rejoins une tontine avec un code d’invitation.')}
+  <section class="card">
+    <h2>Créer une tontine</h2>
+    <form data-form="create-group">
+      <div class="field"><label>Nom du groupe</label><input name="name" minlength="3" maxlength="100" placeholder="Ex. Tontine des amis" required></div>
+      <div class="two">
+        <div class="field"><label>Cotisation par tour (FCFA)</label><input name="amount" type="number" min="1" step="1" value="5000" required></div>
+        <div class="field">
+          <label>Nombre maximum de membres</label>
+          <select name="max_members">
+            ${Array.from({length:MAX_MEMBERS-MIN_MEMBERS+1},(_,i)=>i+MIN_MEMBERS).map(n =>
+              `<option value="${n}" ${n===3?'selected':''}>${n} membres</option>`
+            ).join('')}
+          </select>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Créer le groupe</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Rejoindre une tontine</h2>
+    <form data-form="join-group">
+      <div class="field"><label>Code d’invitation</label><input name="invite_code" minlength="4" maxlength="12" autocapitalize="characters" placeholder="Ex. AB12CD34" required></div>
+      <button class="btn primary" type="submit">Rejoindre le groupe</button>
+    </form>
+    <p class="tiny">Demande le code à l’organisateur de la tontine.</p>
+  </section>`;
 }
-function memberDisplayName(member) { return member.profile?.display_name || member.profile?.email || 'Membre'; }
-function currentTurn() { return turns.find(t => t.payout_status === 'waiting') || null; }
-function turnContributions(turnId) { return contributions.filter(c => c.turn_id === turnId); }
-function contributionFor(turnId, memberId) { return contributions.find(c => c.turn_id === turnId && c.member_id === memberId) || null; }
-function isAdmin() { return ['owner','admin'].includes(activeMembership?.role); }
-function memberCount() { return members.length; }
-function confirmedCount(turnId) { return turnContributions(turnId).filter(c=>c.status==='confirmed').length; }
-function allTurnContributionsConfirmed(turnId) { return memberCount()>0 && confirmedCount(turnId)===memberCount(); }
+
+function memberDisplayName(member) {
+  return member.profile?.display_name || member.profile?.email || 'Membre';
+}
+
+function currentTurn() {
+  return turns.find(t => t.payout_status === 'waiting') || null;
+}
+
+function turnContributions(turnId) {
+  return contributions.filter(c => c.turn_id === turnId);
+}
+
+function contributionFor(turnId, memberId) {
+  return contributions.find(c => c.turn_id === turnId && c.member_id === memberId) || null;
+}
+
+function isAdmin() {
+  return ['owner','admin'].includes(activeMembership?.role);
+}
+
+function memberCount() {
+  return members.length;
+}
+
+function confirmedCount(turnId) {
+  return turnContributions(turnId).filter(c => c.status==='confirmed').length;
+}
+
+function allTurnContributionsConfirmed(turnId) {
+  return memberCount()>0 && confirmedCount(turnId)===memberCount();
+}
 
 function homePage() {
   if (!activeGroup) return emptyGroups();
@@ -121,12 +329,27 @@ function homePage() {
   const completed = turns.filter(t=>t.payout_status==='paid').length;
   return `${header(esc(activeGroup.name),'Votre tontine, simplement organisée.')}<section class="card hero"><div class="eyebrow">CYCLE ${activeCycle.cycle_number} · ${turn?`TOUR ${turn.turn_position} SUR ${turns.length}`:'CYCLE TERMINÉ'}</div><div class="eyebrow">${turn?'BÉNÉFICIAIRE DU TOUR':'TOUS LES TOURS SONT TERMINÉS'}</div><div class="benef">${turn?esc(memberDisplayName(members.find(m=>m.id===turn.member_id)||{})):'Bravo à tous ! 🎉'}</div><div class="amount">Cagnotte prévue : <b>${money(pot)}</b></div><div class="progress"><i style="width:${turns.length?completed/turns.length*100:0}%"></i></div><div class="eyebrow">${completed} tour(s) terminé(s) sur ${turns.length}</div></section><div class="stats"><div class="stat"><span>Cotisation par tour</span><b>${money(activeGroup.contribution_amount)}</b></div><div class="stat"><span>Membres</span><b>${memberCount()}</b></div><div class="stat"><span>Tour en cours</span><b>${turn?turn.turn_position:'—'}</b></div><div class="stat"><span>Versements confirmés</span><b>${turn?`${confirmedCount(turn.id)} / ${memberCount()}`:'—'}</b></div></div><section class="card"><h2>Le principe</h2><p class="tiny">À chaque tour, tous les membres versent la cotisation prévue. Une fois les versements vérifiés, la cagnotte est remise au bénéficiaire désigné. Le cycle se termine après le dernier bénéficiaire.</p><div class="notice">Tontine Express ne garde pas votre argent. Les paiements se font directement entre membres, par espèces ou Mobile Money.</div></section>`;
 }
+
 function groupPage() {
   if (!activeGroup) return emptyGroups();
   const locked = Boolean(activeCycle) || contributions.length>0;
   const list = members.map((m,i)=>`<div class="row"><div class="avatar">${i+1}</div><div class="person"><b>${esc(memberDisplayName(m))}</b><small>${m.role==='owner'?'Organisateur':m.role==='admin'?'Administrateur':'Membre'} · ${esc(m.status)}</small></div>${m.user_id===user.id?'<span class="status ok">Moi</span>':''}</div>`).join('');
-  return `${header('Mon groupe','Retrouve les participants et partage le code d’invitation.')}<section class="card"><div class="section-head" style="margin-top:0"><h2>${esc(activeGroup.name)}</h2><span class="status ${activeGroup.status==='active'?'ok':'bad'}">${esc(activeGroup.status)}</span></div><div class="two"><div class="stat"><span>Cotisation par tour</span><b>${money(activeGroup.contribution_amount)}</b></div><div class="stat"><span>Membres actifs</span><b>${memberCount()} / ${activeGroup.max_members}</b></div></div><h3>Code d’invitation</h3><div class="row"><div class="person"><div class="code">${esc(activeGroup.invite_code)}</div><small>Partage ce code avec les personnes à inviter.</small></div><button class="btn small" data-action="copy-code">Copier</button></div><button class="btn outline full" style="margin-top:8px" data-action="share-invite">Partager l’invitation</button></section><section class="card"><h2>Participants (${memberCount()})</h2>${list||'<p class="empty">Aucun membre actif.</p>'}</section><section class="card"><h2>Paramètres et sécurité</h2><p class="tiny">La limite autorisée par la base est de ${MAX_MEMBERS} membres. Le montant et les paramètres du groupe restent fixes pendant les cycles.</p>${locked?'<p class="notice warn">Le cycle a commencé : les paramètres sont verrouillés.</p>':'<p class="tiny">Tu peux encore organiser ton groupe avant le premier cycle. Les modifications de paramètres seront ajoutées dans une prochaine version.</p>'}</section>`;
+  return `${header('Mon groupe','Retrouve les participants et partage le code d’invitation.')}<section class="card"><div class="section-head" style="margin-top:0"><h2>${esc(activeGroup.name)}</h2><span class="status ${activeGroup.status==='active'?'ok':'bad'}">${esc(activeGroup.status)}</span></div><div class="two"><div class="stat"><span>Cotisation par tour</span><b>${money(activeGroup.contribution_amount)}</b></div><div class="stat"><span>Membres actifs</span><b>${memberCount()} / ${activeGroup.max_members}</b></div></div><h3>Code d’invitation</h3><div class="row"><div class="person"><div class="code">${esc(activeGroup.invite_code)}</div><small>Partage ce code avec les personnes à inviter.</small></div><button class="btn small" data-action="copy-code">Copier</button></div><button class="btn outline full" style="margin-top:8px" data-action="share-invite">Partager l’invitation</button></section><section class="card"><h2>Participants (${memberCount()})</h2>${list||'<p class="empty">Aucun membre actif.</p>'}</section><section class="card"><h2>Paramètres et sécurité</h2><p class="tiny">La limite autorisée par la base est de ${MAX_MEMBERS} membres. Le montant et les paramètres du groupe restent fixes pendant les cycles.</p>${locked?'<p class="notice warn">Le cycle a commencé : les paramètres sont verrouillés.</p>':'<p class="tiny">Tu peux encore organiser ton groupe avant le premier cycle. Les modifications de paramètres seront ajoutées dans une prochaine version.</p>'}</section>
+${activeMembership?.role === 'owner' && cycles.length === 0 ? `
+<section class="card">
+  <h2>Supprimer cette tontine</h2>
+  <p class="tiny">
+    Cette action supprimera définitivement le groupe et ses membres.
+    Elle est réservée à l'organisateur et possible uniquement avant
+    le démarrage du premier cycle.
+  </p>
+  <button class="btn danger full" data-action="delete-group">
+    Supprimer la tontine
+  </button>
+</section>
+` : ''}`;
 }
+
 function paymentsPage() {
   if (!activeGroup) return emptyGroups();
   if (!activeCycle) {
@@ -149,10 +372,12 @@ function paymentsPage() {
   const form = !mine ? `<section class="card"><h2>Déclarer mon versement</h2><p class="tiny">Enregistre ici le paiement effectué directement au bénéficiaire du tour. Un administrateur devra le vérifier.</p><form data-form="submit-payment"><div class="field"><label>Mode de paiement</label><select name="payment_method" required><option value="orange_money">Orange Money</option><option value="wave">Wave</option><option value="mtn_momo">MTN MoMo</option><option value="moov_money">Moov Money</option><option value="cash">Espèces</option><option value="other">Autre</option></select></div><div class="field"><label>Référence de paiement (facultatif)</label><input name="payment_reference" maxlength="120" placeholder="Référence de transaction"></div><button class="btn primary" type="submit">Envoyer ma déclaration · ${money(activeGroup.contribution_amount)}</button></form></section>` : `<section class="card"><h2>Mon versement</h2><p class="tiny">${mine.status==='confirmed'?'Ton versement est confirmé.':mine.status==='rejected'?'Ton versement a été rejeté. Contacte l’organisateur.':'Ta déclaration a été envoyée et attend la vérification de l’administrateur.'}</p><span class="status ${mine.status==='confirmed'?'paid':mine.status==='rejected'?'bad':'pending'}">${mine.status==='confirmed'?'Confirmée':mine.status==='rejected'?'Rejetée':'À vérifier'}</span></section>`;
   return `${header('Versements',`Cycle ${activeCycle.cycle_number} · Tour ${turn.turn_position} sur ${turns.length}`)}<section class="card hero"><div class="eyebrow">BÉNÉFICIAIRE DU TOUR ${turn.turn_position}</div><div class="benef">${esc(beneficiary?memberDisplayName(beneficiary):'Membre')}</div><div class="amount">Cagnotte : <b>${money(Number(activeGroup.contribution_amount)*memberCount())}</b></div><div class="progress"><i style="width:${confirmedCount(turn.id)/Math.max(memberCount(),1)*100}%"></i></div><div class="eyebrow">${confirmedCount(turn.id)} cotisation(s) confirmée(s) sur ${memberCount()}</div></section><section class="card"><h2>Suivi des versements</h2>${rows}<p class="tiny" style="margin-top:10px">Les déclarations de paiement ne remplacent pas la vérification de la réception effective des fonds.</p></section>${form}<section class="card"><h2>Remise de la cagnotte</h2><p class="tiny">Une fois tous les versements confirmés et la somme remise au bénéficiaire, l’administrateur peut valider la remise pour passer au tour suivant.</p><button class="btn primary" data-action="payout-paid" ${!isAdmin()||!allConfirmed?'disabled':''}>Confirmer la remise de la cagnotte</button>${!allConfirmed?'<p class="tiny" style="margin-top:8px">Disponible lorsque tous les versements sont confirmés.</p>':''}</section>`;
 }
+
 function rulesPage() {
   const rules = ['Tous les membres actifs versent la même cotisation à chaque tour.','Un seul membre reçoit la cagnotte à chaque tour, selon l’ordre défini au démarrage du cycle.','Le bénéficiaire continue de cotiser aux tours suivants jusqu’à la fin du cycle.','Les paiements sont effectués directement entre les membres. Tontine Express sert uniquement de registre partagé.','Aucun intérêt ni gain supplémentaire n’est promis : chacun reçoit une cagnotte à son tour.','Les versements déclarés doivent être vérifiés par un administrateur avant la validation de la remise.','Participez uniquement avec des personnes de confiance et des sommes que vous pouvez vous permettre de mobiliser.'];
   return `${header('Règles de la tontine','Des règles simples pour garder la confiance.')}<section class="card"><ol>${rules.map(r=>`<li style="margin:0 0 12px">${r}</li>`).join('')}</ol></section><section class="card"><b>Important</b><p class="tiny" style="margin-top:6px">Tontine Express ne collecte, ne conserve et ne transfère aucun argent. La confirmation d’un versement est déclarative et la remise de la cagnotte doit être vérifiée par les membres.</p></section>`;
 }
+
 function profilePage() {
   return `${header('Profil & données','Gère ton compte et tes informations personnelles.')}<section class="card"><h2>Mon compte</h2><p class="tiny">Adresse e-mail</p><b>${esc(user.email||'—')}</b><form data-form="update-profile" style="margin-top:12px"><div class="field"><label>Nom affiché</label><input name="display_name" minlength="2" maxlength="80" value="${esc(profile?.display_name||'')}" required></div><div class="field"><label>Téléphone (facultatif)</label><input name="phone" maxlength="30" value="${esc(profile?.phone||'')}" placeholder="+225 …"></div><button class="btn primary" type="submit">Enregistrer mon profil</button></form></section><section class="card"><h2>Sauvegarde</h2><p class="tiny">Les données sont enregistrées dans Supabase et synchronisées entre les membres autorisés du groupe.</p><div class="actions"><button class="btn" data-action="export">Exporter une sauvegarde</button><button class="btn" data-action="share-recap" ${!activeGroup?'disabled':''}>Partager le récapitulatif</button></div></section><section class="card"><h2>Session</h2><button class="btn danger full" data-action="signout">Se déconnecter</button></section>`;
 }
@@ -225,6 +450,7 @@ async function attachRealtime(groupId,cycleId) {
   }
   channel = ch.subscribe();
 }
+
 function scheduleReload() {
   clearTimeout(reloadTimer);
   reloadTimer = setTimeout(()=>loadAll(true),500);
@@ -282,6 +508,7 @@ async function doSignUp(form,button) {
     authMode='signin'; render();
   }
 }
+
 async function doSignIn(form,button) {
   const fd = new FormData(form);
   const email = String(fd.get('email')||'').trim().toLowerCase();
@@ -311,6 +538,53 @@ async function createGroup(form,button) {
   await loadAll();
   page='group'; render(); toast('Tontine créée. Partage le code d’invitation.');
 }
+
+async function deleteGroup(button) {
+  if (!activeGroup || activeMembership?.role !== 'owner' || cycles.length > 0) {
+    return toast("Suppression impossible.");
+  }
+
+  const groupName = activeGroup.name;
+
+  if (!confirm(
+    `Veux-tu vraiment supprimer définitivement la tontine "${groupName}" ? Cette action est irréversible.`
+  )) return;
+
+  busyButton(button, true, "Suppression...");
+
+  const { error } = await db.rpc("delete_tontine", {
+    p_tontine_id: activeGroup.id
+  });
+
+  busyButton(button, false);
+
+  if (error) {
+    return toast(errorMessage(error));
+  }
+
+  localStorage.removeItem("tontine-express-selected-group");
+
+  activeGroup = null;
+  activeMembership = null;
+  members = [];
+  cycles = [];
+  activeCycle = null;
+  turns = [];
+  contributions = [];
+
+  if (channel) {
+    await db.removeChannel(channel);
+    channel = null;
+  }
+
+  await loadAll();
+
+  page = "home";
+  render();
+
+  toast("Tontine supprimée. Tu peux en créer une nouvelle.");
+}
+
 async function joinGroup(form,button) {
   const fd = new FormData(form);
   const code = String(fd.get('invite_code')||'').trim().toUpperCase();
@@ -322,6 +596,7 @@ async function joinGroup(form,button) {
   localStorage.setItem('tontine-express-selected-group',data);
   await loadAll(); page='home'; render(); toast('Tu as rejoint le groupe.');
 }
+
 async function startCycle(button) {
   if (!activeGroup || !isAdmin()) return toast('Seul un administrateur peut démarrer un cycle.');
   if (memberCount()<2) return toast('Il faut au moins deux membres actifs.');
@@ -332,6 +607,7 @@ async function startCycle(button) {
   if (error) return toast(errorMessage(error));
   await loadAll(); page='payments'; render(); toast('Cycle démarré.');
 }
+
 async function submitPayment(form,button) {
   if (!activeCycle || !activeMembership) return toast('Aucun cycle ouvert pour ton compte.');
   const turn = currentTurn();
@@ -354,6 +630,7 @@ async function submitPayment(form,button) {
   if (error) return toast(errorMessage(error));
   await loadAll(true); toast('Déclaration envoyée. En attente de confirmation.');
 }
+
 async function confirmPayment(contributionId,button) {
   if (!isAdmin()) return toast('Action réservée aux administrateurs.');
   busyButton(button,true,'Validation…');
@@ -362,6 +639,7 @@ async function confirmPayment(contributionId,button) {
   if (error) return toast(errorMessage(error));
   await loadAll(true); toast('Versement confirmé.');
 }
+
 async function confirmPayout(button) {
   const turn = currentTurn();
   if (!isAdmin() || !turn) return toast('Action réservée à l’administrateur.');
@@ -379,6 +657,7 @@ async function confirmPayout(button) {
   busyButton(button,false);
   await loadAll(true); toast('Remise enregistrée.');
 }
+
 async function updateProfile(form,button) {
   const fd = new FormData(form);
   const displayName = String(fd.get('display_name')||'').trim();
@@ -390,51 +669,116 @@ async function updateProfile(form,button) {
   if (error) return toast(errorMessage(error));
   profile=data; await loadAll(true); toast('Profil mis à jour.');
 }
-function inviteText() { return `Rejoins ma tontine « ${activeGroup.name} » sur Tontine Express.\nCode d’invitation : ${activeGroup.invite_code}\nCotisation par tour : ${money(activeGroup.contribution_amount)}.`; }
+
+function inviteText() {
+  return `Rejoins ma tontine « ${activeGroup.name} » sur Tontine Express.\nCode d’invitation : ${activeGroup.invite_code}\nCotisation par tour : ${money(activeGroup.contribution_amount)}.`;
+}
+
 async function shareText(title,text) {
   try {
     if (navigator.share) await navigator.share({title,text});
-    else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); toast('Texte copié.'); }
+    else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      toast('Texte copié.');
+    }
     else toast('Le partage n’est pas disponible sur ce navigateur.');
-  } catch (error) { if (error?.name!=='AbortError') toast('Impossible de partager ce texte.'); }
+  } catch (error) {
+    if (error?.name!=='AbortError') toast('Impossible de partager ce texte.');
+  }
 }
+
 function exportData() {
   const snapshot = {exported_at:new Date().toISOString(),account:{email:user.email,profile},group:activeGroup,members,cycles,active_cycle:activeCycle,turns,contributions};
   const blob = new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'});
   const url = URL.createObjectURL(blob);
-  const a=document.createElement('a'); a.href=url; a.download='sauvegarde-tontine-express.json'; a.click(); URL.revokeObjectURL(url);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='sauvegarde-tontine-express.json';
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 async function handleAction(action,button) {
   switch(action) {
-    case 'auth-mode': authMode=button.dataset.mode==='signup'?'signup':'signin'; render(); break;
-    case 'refresh': await loadAll(); toast('Données actualisées.'); break;
-    case 'signout': { const {error}=await db.auth.signOut(); if(error) return toast(errorMessage(error)); user=null; profile=null; groups=[]; activeGroup=null; if(channel) await db.removeChannel(channel); channel=null; authMode='signin'; render(); break; }
-    case 'start-cycle': await startCycle(button); break;
-    case 'confirm-payment': await confirmPayment(button.dataset.id,button); break;
-    case 'payout-paid': await confirmPayout(button); break;
-    case 'copy-code': if(activeGroup) { try { await navigator.clipboard.writeText(activeGroup.invite_code); toast('Code copié.'); } catch (_) { toast(`Code : ${activeGroup.invite_code}`); } } break;
-    case 'share-invite': if(activeGroup) await shareText('Invitation Tontine Express',inviteText()); break;
-    case 'export': exportData(); break;
-    case 'share-recap': if(activeGroup) await shareText('Récapitulatif Tontine Express',`${activeGroup.name}\nCotisation : ${money(activeGroup.contribution_amount)}\nMembres : ${memberCount()}\nCycle : ${activeCycle?.cycle_number||'aucun'}\nCode : ${activeGroup.invite_code}`); break;
+    case 'auth-mode':
+      authMode=button.dataset.mode==='signup'?'signup':'signin';
+      render();
+      break;
+    case 'refresh':
+      await loadAll();
+      toast('Données actualisées.');
+      break;
+    case 'signout': {
+      const {error}=await db.auth.signOut();
+      if(error) return toast(errorMessage(error));
+      user=null;
+      profile=null;
+      groups=[];
+      activeGroup=null;
+      if(channel) await db.removeChannel(channel);
+      channel=null;
+      authMode='signin';
+      render();
+      break;
+    }
+    case 'start-cycle':
+      await startCycle(button);
+      break;
+    case 'confirm-payment':
+      await confirmPayment(button.dataset.id,button);
+      break;
+    case 'payout-paid':
+      await confirmPayout(button);
+      break;
+    case 'copy-code':
+      if(activeGroup) {
+        try {
+          await navigator.clipboard.writeText(activeGroup.invite_code);
+          toast('Code copié.');
+        } catch (_) {
+          toast(`Code : ${activeGroup.invite_code}`);
+        }
+      }
+      break;
+    case 'share-invite':
+      if(activeGroup) await shareText('Invitation Tontine Express',inviteText());
+      break;
+    case 'export':
+      exportData();
+      break;
+    case 'share-recap':
+      if(activeGroup) await shareText('Récapitulatif Tontine Express',`${activeGroup.name}\nCotisation : ${money(activeGroup.contribution_amount)}\nMembres : ${memberCount()}\nCycle : ${activeCycle?.cycle_number||'aucun'}\nCode : ${activeGroup.invite_code}`);
+      break;
+    case 'delete-group':
+      await deleteGroup(button);
+      break;
   }
 }
 
 document.addEventListener('click', async event => {
   const pageButton = event.target.closest('[data-page]');
-  if (pageButton) { page=pageButton.dataset.page; render(); return; }
+  if (pageButton) {
+    page=pageButton.dataset.page;
+    render();
+    return;
+  }
   const button = event.target.closest('[data-action]');
   if (button && !button.disabled) {
-    try { await handleAction(button.dataset.action,button); }
-    catch(error) { toast(errorMessage(error)); }
+    try {
+      await handleAction(button.dataset.action,button);
+    } catch(error) {
+      toast(errorMessage(error));
+    }
   }
 });
+
 document.addEventListener('change', async event => {
   if (event.target.id==='groupSelect') {
     localStorage.setItem('tontine-express-selected-group',event.target.value);
     await loadAll();
   }
 });
+
 document.addEventListener('submit', async event => {
   const form=event.target.closest('form[data-form]');
   if (!form) return;
@@ -442,29 +786,54 @@ document.addEventListener('submit', async event => {
   const button=form.querySelector('button[type="submit"]')||form.querySelector('button:not([type])');
   try {
     switch(form.dataset.form) {
-      case 'signup': await doSignUp(form,button); break;
-      case 'signin': await doSignIn(form,button); break;
-      case 'create-group': await createGroup(form,button); break;
-      case 'join-group': await joinGroup(form,button); break;
-      case 'submit-payment': await submitPayment(form,button); break;
-      case 'update-profile': await updateProfile(form,button); break;
+      case 'signup':
+        await doSignUp(form,button);
+        break;
+      case 'signin':
+        await doSignIn(form,button);
+        break;
+      case 'create-group':
+        await createGroup(form,button);
+        break;
+      case 'join-group':
+        await joinGroup(form,button);
+        break;
+      case 'submit-payment':
+        await submitPayment(form,button);
+        break;
+      case 'update-profile':
+        await updateProfile(form,button);
+        break;
     }
-  } catch(error) { busyButton(button,false); toast(errorMessage(error)); }
+  } catch(error) {
+    busyButton(button,false);
+    toast(errorMessage(error));
+  }
 });
 
 db.auth.onAuthStateChange((_event,session)=>{
   user=session?.user||null;
-  // Laisser le callback Auth se terminer avant d'effectuer des requêtes PostgREST.
   queueMicrotask(async()=>{
     if (user) await loadAll(true);
-    else { profile=null; groups=[]; activeGroup=null; if(channel) { await db.removeChannel(channel); channel=null; } render(); }
+    else {
+      profile=null;
+      groups=[];
+      activeGroup=null;
+      if(channel) {
+        await db.removeChannel(channel);
+        channel=null;
+      }
+      render();
+    }
   });
 });
 
 const {data:{session},error:sessionError}=await db.auth.getSession();
 if (sessionError) toast(errorMessage(sessionError));
 user=session?.user||null;
-if (user) await loadAll(); else render();
+if (user) await loadAll();
+else render();
+
 </script>
 </body>
 </html>
