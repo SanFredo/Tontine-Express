@@ -531,24 +531,6 @@ function profilePage() {
     </section>`;
 }
 
-function render() {
-  if (!user) {
-    app.innerHTML = authScreen();
-    navRender();
-    return;
-  }
-
-  let content = '';
-  if (page==='home') content = homePage();
-  else if (page==='group') content = groupPage();
-  else if (page==='payments') content = paymentsPage();
-  else if (page==='rules') content = rulesPage();
-  else content = profilePage();
-
-  app.innerHTML = shell(content);
-  navRender();
-}
-
 async function ensureProfile(currentUser) {
   const {data,error} = await db.from('profiles')
     .select('id,display_name,phone')
